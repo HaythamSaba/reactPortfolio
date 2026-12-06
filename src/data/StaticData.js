@@ -127,12 +127,15 @@ export const projects = [
     description:
       "A comprehensive habit tracking application with streaks, analytics, and user authentication.",
     devStack: [
-      "React",
+      "React 19",
       "TypeScript",
-      "TailwindCSS",
       "Supabase",
+      "PostgreSQL",
       "React Query",
+      "Zustand",
+      "Zod",
       "Framer Motion",
+      "Vitest",
     ],
     image: "/project-3.webp",
     link: "https://habitflow-hs.vercel.app/",
