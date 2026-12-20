@@ -33,6 +33,7 @@ function ContactForm() {
           type="text"
           name="name"
           id="name"
+          autoComplete="name"
           placeholder="Your name"
           required
           className="bg-transparent border border-primary-300 px-4 py-2 rounded-full text-slate-100 placeholder:text-slate-500 outline-none focus:border-primary-400 focus:ring-1 focus:ring-primary-400 transition-colors"
@@ -46,6 +47,7 @@ function ContactForm() {
           type="email"
           name="email"
           id="email"
+          autoComplete="email"
           placeholder="Your email"
           required
           className="bg-transparent border border-primary-300 px-4 py-2 rounded-full text-slate-100 placeholder:text-slate-500 outline-none focus:border-primary-400 focus:ring-1 focus:ring-primary-400 transition-colors"
