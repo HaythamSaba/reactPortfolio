@@ -70,7 +70,7 @@ function CascadeCard({ photo, index, count, active, canLoadRest }) {
   // text from a card 1-2 steps away appear to float in front of its
   // neighbor. Cutting text opacity to 0 well before the card itself fades
   // keeps only the upright (near-crest) card's text legible.
-  const textOpacity = useTransform(d, (v) => clamp(1 - Math.abs(v) * 1.8, 0, 1));
+  const textOpacity = useTransform(d, (v) => clamp(1 - Math.abs(v) * 3.2, 0, 1));
 
   return (
     <motion.figure
