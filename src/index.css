@@ -10,6 +10,16 @@
   --space-section-header: clamp(2rem, 1.6rem + 1.5vw, 3rem);
 }
 
+/* Framer Motion's useScroll({ target }) (TextScrollWordReveal) defaults its
+   scroll container to document.scrollingElement (<html>) when no explicit
+   container is passed. <html> is position: static by default, which trips
+   Framer Motion's own dev-mode warning ("ensure that the container has a
+   non-static position...") because it can't reliably walk the offsetParent
+   chain otherwise. Per the library's own fix, give it one. */
+html {
+  position: relative;
+}
+
 @font-face {
   font-family: "Gilroy";
   src: url("/fonts/Gilroy-Regular.woff2") format("woff2");
