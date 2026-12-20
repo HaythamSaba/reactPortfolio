@@ -1,15 +1,14 @@
 import { motion } from "framer-motion";
 import { useLenis } from "@studio-freight/react-lenis";
-import GreenButton from "../ui/GreenButton";
+import Button from "../ui/Button";
 import SectionHeader from "../ui/SectionHeader";
 import SectionLayout from "../layout/SectionLayout";
 import { MdLocationIcon, PhoneIcon, ReactIcon } from "../icons/TechIcons";
 import { cardParentVariants, itemVariants } from "../../data/Animation";
 import TextScrollWordReveal from "../ui/TextScrollWordReveal";
 import PhotoCascade from "../ui/PhotoCascade";
-import OutlineButton from "../ui/OutlineButton";
 
-const MotionGreenButton = motion.create(GreenButton);
+const MotionButton = motion.create(Button);
 
 const quickFacts = [
   { icon: MdLocationIcon, label: "Ljubljana, Slovenia" },
@@ -117,12 +116,14 @@ function About() {
           className="flex gap-4 flex-wrap justify-center"
           variants={itemVariants}
         >
-          <MotionGreenButton
+          <MotionButton
+            variant="solid"
             text="Download my CV"
             href="/Haytham_Saba_CV.pdf"
             download="Haytham_Saba_CV.pdf"
           />
-          <OutlineButton
+          <Button
+            variant="outline"
             text="Get in Touch"
             onClick={() => handleScroll("#contact")}
           />

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useLenis } from "@studio-freight/react-lenis";
-import GreenButton from "./GreenButton";
+import Button from "./Button";
 
 const cardVariants = {
   initial: { opacity: 0, y: 40 },
@@ -47,7 +47,8 @@ function HireMeCard() {
           </p>
         </div>
 
-        <GreenButton
+        <Button
+          variant="solid"
           text="Contact Me"
           onClick={() => handleScroll("#contact")}
           initial={{ opacity: 0, y: 30 }}

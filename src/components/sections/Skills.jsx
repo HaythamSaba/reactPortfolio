@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import GreenButton from "../ui/GreenButton";
+import Button from "../ui/Button";
 import { useLenis } from "@studio-freight/react-lenis";
 import { skills } from "../../data/StaticData";
 import SkillCard from "../ui/SkillCard";
@@ -38,7 +38,8 @@ export default function Skills() {
 
       {/* Show More / Less Button */}
       <div className="flex justify-center mt-8">
-        <GreenButton
+        <Button
+          variant="solid"
           text={isShow ? "Show Less Skills" : "Show More Skills"}
           onClick={() => {
             setIsShow(!isShow);

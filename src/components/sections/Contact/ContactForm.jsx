@@ -1,5 +1,5 @@
 import { useForm, ValidationError } from "@formspree/react";
-import GreenButton from "../../ui/GreenButton";
+import Button from "../../ui/Button";
 
 function ContactForm() {
   const [state, handleSubmit] = useForm("xvgbobnr");
@@ -72,7 +72,8 @@ function ContactForm() {
           errors={state.errors}
         />
 
-        <GreenButton
+        <Button
+          variant="solid"
           type="submit"
           disabled={state.submitting}
           text={state.submitting ? "Sending..." : "Send Message"}
