@@ -1,0 +1,20 @@
+# Haytham Saba — Frontend Developer
+
+> Frontend developer based in Ljubljana, Slovenia, building fast, accessible React interfaces. Open to frontend and full-stack roles in Slovenia and Europe, available immediately.
+
+## About
+- Bachelor's in Software Engineering
+- 6-month internship at Siciliamia (remote, Italy): shipped a redesign and new features to BlueHouse_New, a live production app, within a PR and code-review workflow
+- Stack: React, Next.js, TypeScript, Tailwind CSS, Framer Motion
+- Long-term goal: Product Engineer
+
+## Projects
+- [HabitFlow](https://habitflow-hs.vercel.app/): full-stack gamified habit tracker
+- [Kova Studio](https://kova-studio-hs.vercel.app/): boutique digital studio site built with Next.js
+- [Vermera](https://vermera.vercel.app/): React e-commerce project with a quiet-luxury design direction
+
+## Links
+- [Portfolio](https://haytham-saba.vercel.app/)
+- [GitHub](https://github.com/HaythamSaba)
+- [LinkedIn](https://www.linkedin.com/in/haytham-saba-401148278/)
+- [CV (PDF)](https://haytham-saba.vercel.app/Haytham_Saba_CV.pdf)
