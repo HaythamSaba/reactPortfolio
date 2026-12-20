@@ -6,7 +6,7 @@ import {
 } from "framer-motion";
 import { Fragment, useRef } from "react";
 
-const START_OPACITY = 0.18;
+const START_OPACITY = 0.5;
 const SPREAD = 0.8;
 const WORD_DURATION = 0.22;
 
