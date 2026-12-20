@@ -119,7 +119,7 @@ function Header() {
                   <li key={item.name}>
                     <motion.button
                       onClick={() => handleScroll(item.href)}
-                      className="text-primary-500 px-4 py-2 rounded-full"
+                      className="text-primary-500 px-4 py-2 rounded-full whitespace-nowrap"
                       whileHover={{
                         backgroundColor: "#161b22",
                         transition: { duration: 0.4, ease: "easeInOut" },
@@ -174,7 +174,7 @@ function Header() {
                 <li key={item.name}>
                   <motion.button
                     onClick={() => handleScroll(item.href)}
-                    className="text-primary-500 px-4 py-2 rounded-full"
+                    className="text-primary-500 px-4 py-2 rounded-full whitespace-nowrap"
                     whileHover={{
                       backgroundColor: "#161b22",
                       transition: { duration: 0.4, ease: "easeInOut" },
