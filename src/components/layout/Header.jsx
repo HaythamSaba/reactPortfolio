@@ -1,5 +1,5 @@
 import { EnvelopeIcon, HomeIcon  } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -31,6 +31,9 @@ const menuVariants = {
 function Header() {
   const [nav, setNav] = useState(false);
   const lenis = useLenis();
+  const menuRef = useRef(null);
+  const menuCloseButtonRef = useRef(null);
+  const menuTriggerRef = useRef(null);
 
   const handleScroll = (href) => {
     if (lenis) {
@@ -86,6 +89,47 @@ function Header() {
       document.body.classList.remove("overflow-hidden", "overscroll-none");
     };
   }, [nav, lenis]);
+
+  // Focus trap for the mobile fullscreen menu, matching CertificateModal's
+  // pattern: capture the trigger, move focus in, trap Tab inside while
+  // open, restore focus to the trigger on close.
+  useEffect(() => {
+    if (!nav) return;
+
+    menuTriggerRef.current = document.activeElement;
+    menuCloseButtonRef.current?.focus();
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setNav(false);
+        return;
+      }
+
+      if (e.key !== "Tab" || !menuRef.current) return;
+
+      const focusable = menuRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      menuTriggerRef.current?.focus?.();
+    };
+  }, [nav]);
 
   return (
     <>
@@ -216,6 +260,7 @@ function Header() {
       <AnimatePresence>
         {nav && (
           <motion.ul
+            ref={menuRef}
             variants={menuVariants}
             initial="hidden"
             animate="visible"
@@ -225,6 +270,7 @@ function Header() {
             {/* ✅ right-6 instead of hardcoded right-[90px] */}
             <div className="absolute top-6 right-6">
               <button
+                ref={menuCloseButtonRef}
                 onClick={() => setNav(false)}
                 className="text-primary-400 p-3 hover:bg-background rounded-full bg-primary-500 hover:text-darkBackground transition-colors duration-300"
                 aria-label="Close menu"
