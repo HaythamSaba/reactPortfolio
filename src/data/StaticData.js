@@ -204,18 +204,24 @@ export const certificates = [
   {
     name: "University Certificate",
     imageUrl: "/university-Certificate.webp",
+    width: 1240,
+    height: 1755,
     description:
       "My university certificate in Software Engineering from Al-Azhar University.",
   },
   {
     name: "English React Certificate",
     imageUrl: "/Certificate-Eng-React.webp",
+    width: 1600,
+    height: 1190,
     description:
       "Certificate in React from Udemy, completed successfully in 2024.",
   },
   {
     name: "Arabic React Certificate",
     imageUrl: "/Certificate-Arb-React.webp",
+    width: 1600,
+    height: 1190,
     description:
       "Arabic-language certificate in React from Udemy, completed successfully in 2024.",
   },

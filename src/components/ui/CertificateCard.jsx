@@ -12,6 +12,10 @@ function CertificateCard({ certificate, onOpen }) {
         <img
           src={certificate.imageUrl}
           alt={`Preview of ${certificate.name}`}
+          width={certificate.width}
+          height={certificate.height}
+          loading="lazy"
+          decoding="async"
           className="max-h-full max-w-full object-contain transition-transform duration-500 ease-in-out group-hover:scale-110"
         />
       </div>
