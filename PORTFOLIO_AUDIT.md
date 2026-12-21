@@ -1,6 +1,16 @@
 # Portfolio Audit — haytham-saba.vercel.app
 
-**Read-only audit.** No source files were changed to produce this document. Verified against the working tree at commit `11748b4` (clean, `master`), by reading every file in `src/`, running `npm run build`, running the dev server, and auditing it live with Lighthouse + manual breakpoint screenshots (375 / 768 / 1280 / 1920). File:line references point to real lines.
+**Read-only audit.** No source files were changed to produce this document. Verified against the working tree at commit `11748b4` (clean, `master`), by reading every file in `src/`, running `npm run build`, running the dev server, and auditing it live with Lighthouse + manual breakpoint screenshots (375 / 768 / 1280 / 1920). File:line references point to real lines. Findings below are left as originally written (including file:line references, which may have shifted slightly since); fixed items are marked **✅ Fixed** inline rather than rewritten, so this stays a record of what was wrong, not just what's left.
+
+## Status after Round 2
+
+**Phase 1 (quick wins) and Phase 2's "do these directly" items are both done** — 18 commits across two rounds, committed to `master` but not pushed (per instruction). Lighthouse on the production preview (`npm run build && npm run preview`): **Accessibility 100, SEO 100, Best Practices 96** (the one point under 100 is `/_vercel/insights/script.js` 404ing, which only happens on `localhost` — Vercel Analytics has no endpoint to answer that locally; it resolves on the real deployment), **Agentic Browsing 100** (was 67, fixed by adding `llms.txt`).
+
+Two items are still **open, deliberately** — they're design decisions, not bugs:
+1. The mobile About-section scroll length (~3.6 viewport heights) — needs your pick between options, not a unilateral fix.
+2. Wiring up the `featured` field — needs your OK on which 1–2 projects to feature.
+
+Everything else originally flagged as Important or a Quick Win is fixed; see the inline **✅ Fixed** notes throughout.
 
 ---
 
@@ -31,9 +41,10 @@ src/
 └── components/
     ├── layout/   — Header, SectionLayout, StarsBackground, ScrollUpButton
     ├── sections/ — Hero, About, Projects, Skills, Certificates, Footer, Contact/*
-    ├── ui/       — ProjectCard, CertificateCard(+Modal), SkillCard, HireMeCard, GreenButton,
-    │               OutlineButton, SectionHeader, ProfileRing, FloatingIcon, GridLines,
-    │               ShimmerLine, SplitText, TypeWriter, PhotoCascade, TextScrollWordReveal
+    ├── ui/       — ProjectCard, CertificateCard(+Modal), SkillCard, HireMeCard, Button
+    │               (✅ merged from GreenButton/OutlineButton in Round 2), SectionHeader,
+    │               ProfileRing, FloatingIcon, GridLines, ShimmerLine, SplitText, TypeWriter,
+    │               PhotoCascade, TextScrollWordReveal
     └── icons/    — TechIcons.jsx, ~30 hand-written inline SVGs
 ```
 
@@ -42,7 +53,7 @@ This organization makes sense: `layout` (chrome) vs `sections` (content) vs `ui`
 **Data flow**: everything is hardcoded JS in `src/data/StaticData.js` (239 lines) — no CMS, no MDX, no fetch. That's appropriate for a portfolio this size; don't add a CMS layer for 5 projects and 3 certificates.
 
 **Remaining dead code:**
-- `StaticData.js:146,158,177,188,200` — every project object carries `featured: true/false`, but `Projects.jsx:26` (`<ProjectCard key={project.title} project={project} />`) never passes it through, and `ProjectCard.jsx:13` only reads a `featured` **prop**, never `project.featured`. The field has been inert since the last audit and still is. Either wire it up (e.g., render featured projects larger, as `ProjectCard.jsx`'s own `featured` prop branch already half-supports) or delete it from the data.
+- `StaticData.js:146,158,177,188,200` — every project object carries `featured: true/false`, but `Projects.jsx:26` (`<ProjectCard key={project.title} project={project} />`) never passes it through, and `ProjectCard.jsx:13` only reads a `featured` **prop**, never `project.featured`. The field has been inert since the last audit and still is. Either wire it up (e.g., render featured projects larger, as `ProjectCard.jsx`'s own `featured` prop branch already half-supports) or delete it from the data. **⏳ Open — pending your OK** (Round 2 asked before touching this; see the Status section above). Currently `featured: true` on HabitFlow, Vermera, and Kova Studio; `false` on Lights Up and Secret Santa Generator — proposal for narrowing to 1–2 sent separately.
 - `index.html:37` — `<body class="bg-white text-primary-900">`. The root `<div id="root">` immediately covers the viewport with `bg-darkBackground`, so this body styling is never seen. Harmless, but misleading if someone edits it expecting an effect.
 
 **Routing**: `react-router-dom` 7.8 is pulled in for exactly one job — a catch-all 404 (`App.jsx:11-14`) on what is otherwise a single scrolling page with Lenis-driven anchor scroll (`Header.jsx:35-41`, `Footer.jsx:31-33`). That's a real dependency (and real KB) for one route; see §9.
@@ -66,12 +77,12 @@ This organization makes sense: `layout` (chrome) vs `sections` (content) vs `ui`
 | Value | File:line | Issue |
 |---|---|---|
 | `#161b22` | `Hero.jsx:81` (gradient start), `Header.jsx:124` (hover bg) | A fifth dark tone, hand-typed twice, never added to the token system. Visually close to `textColor`/`darkBackground` but not identical to either — three near-black values in play (`#0c0c0c`, `#0d1117`, `#161b22`) with no documented reason for three. |
-| `#0f172a` | `index.html:20` (`<meta name="theme-color">`) | This is the mobile browser-chrome tint color, and it **doesn't match the page** at all — it's Tailwind's stock `slate-900`, not `darkBackground` (`#0c0c0c`) or the hero gradient. On a phone, the status bar will visibly mismatch the page background. One-line fix. |
-| `rgb(130,224,171)` | `GridLines.jsx:7-8` | Off-by-one from `primary-400`'s actual `rgb(130,224,170)` — a copy-paste typo, invisible to the eye but worth fixing for consistency since every other hardcoded rgba in the codebase (ProfileRing, ShimmerLine) correctly matches the token. |
+| `#0f172a` | `index.html:20` (`<meta name="theme-color">`) | This is the mobile browser-chrome tint color, and it **doesn't match the page** at all — it's Tailwind's stock `slate-900`, not `darkBackground` (`#0c0c0c`) or the hero gradient. On a phone, the status bar will visibly mismatch the page background. One-line fix. **✅ Fixed** — now `#0c0c0c`. |
+| `rgb(130,224,171)` | `GridLines.jsx:7-8` | Off-by-one from `primary-400`'s actual `rgb(130,224,170)` — a copy-paste typo, invisible to the eye but worth fixing for consistency since every other hardcoded rgba in the codebase (ProfileRing, ShimmerLine) correctly matches the token. **✅ Fixed**. |
 
 ### Contrast failures (Lighthouse, confirmed visually)
 
-`TextScrollWordReveal.jsx:9,22-33` sets each word's resting opacity to `START_OPACITY = 0.18` against `darkBackground`. Lighthouse flags this as a **1.55:1** contrast ratio (needs 4.5:1) on every single word span — because most of the sentence sits well under full opacity at any given scroll position (that's the intended "reveal" effect). I confirmed this is genuinely hard to read, not just a Lighthouse false positive: in a live screenshot mid-scroll, the tail of the bio sentence ("...people can read and build on.") is visibly much dimmer than the lead words. This is a deliberate design choice (progressive reveal), but the floor is too low for comfortable reading before a word's "turn" arrives. **Fix**: raise `START_OPACITY` to ~0.45–0.5 — still reads as an animated reveal, but never drops below a legible baseline. One constant, one line (`TextScrollWordReveal.jsx:9`).
+`TextScrollWordReveal.jsx:9,22-33` sets each word's resting opacity to `START_OPACITY = 0.18` against `darkBackground`. Lighthouse flags this as a **1.55:1** contrast ratio (needs 4.5:1) on every single word span — because most of the sentence sits well under full opacity at any given scroll position (that's the intended "reveal" effect). I confirmed this is genuinely hard to read, not just a Lighthouse false positive: in a live screenshot mid-scroll, the tail of the bio sentence ("...people can read and build on.") is visibly much dimmer than the lead words. This is a deliberate design choice (progressive reveal), but the floor is too low for comfortable reading before a word's "turn" arrives. **Fix**: raise `START_OPACITY` to ~0.45–0.5 — still reads as an animated reveal, but never drops below a legible baseline. One constant, one line (`TextScrollWordReveal.jsx:9`). **✅ Fixed** — raised to `0.5` (per your explicit value, not the suggested 0.45); Lighthouse's `color-contrast` audit no longer appears in the failed list at all.
 
 Everything else passes: slate-300/400 body text on `darkBackground` is comfortably >10:1, and the cream certificate cards with dark text are fine too.
 
@@ -97,7 +108,7 @@ Two families, used with actual intent — not just "heading font + body font":
 - `.focus-ring` (`index.css:29-33`) — one shared focus-visible treatment for every pill button, used consistently (`CertificateCard.jsx:29`, `ScrollUpButton.jsx:27`, `GreenButton`/`OutlineButton` via their own `focus-ring` class in `baseClasses`).
 
 **What's inconsistent:**
-- **Button component duplication.** `GreenButton.jsx` and `OutlineButton.jsx` are ~50 lines each, structurally identical (`forwardRef`, href-or-button branch, `motionProps` spread) with only the color values and hover targets differing. This is a textbook case for one `Button` component taking a `variant` prop (`"solid" | "outline"`) instead of two near-duplicate files — real repetition, not speculative.
+- **Button component duplication.** `GreenButton.jsx` and `OutlineButton.jsx` are ~50 lines each, structurally identical (`forwardRef`, href-or-button branch, `motionProps` spread) with only the color values and hover targets differing. This is a textbook case for one `Button` component taking a `variant` prop (`"solid" | "outline"`) instead of two near-duplicate files — real repetition, not speculative. **✅ Fixed** — merged into `Button.jsx` with `variant="solid" | "outline"`, all 8 call sites updated, verified visually identical across every usage.
 - **Card radii are inconsistent without a reason**: `ProjectCard.jsx:18` and `CertificateCard.jsx:8` use `rounded-3xl`, but the card *body* (`ProjectCard.jsx:37`) uses `rounded-b-lg` — a much smaller radius glued to the bottom of a much rounder card. Same pattern in `CertificateCard.jsx:19`. Looks like a leftover from before the outer radius was increased.
 - **Badge color logic is arbitrary, not semantic**: `ProjectCard.jsx:65` colors each dev-stack pill by array position (`odd:bg-primary-400 even:bg-secondary-400`) rather than by what the tag means. Visually fine, but it means the same technology (e.g. "React") renders green in one card and gold in another purely based on list order — a recruiter scanning multiple cards for "does he know X" gets a color cue that means nothing.
 - **Animation durations/easings are declared per-component** rather than from `data/Animation.js`'s two shared variants. That's fine for one-off flourishes (`ShimmerLine`, `SplitText`'s liquid filter), but several components redeclare the *same* `{opacity:0,y:40} → {opacity:1,y:0}, duration:0.6, ease:"easeOut"` pattern independently (`ProjectCard.jsx:4-11`, `CertificateCard.jsx` via `itemVariants`, `HireMeCard.jsx:5-12`) — two of these three could just import `itemVariants` from `Animation.js` instead of re-declaring it.
@@ -135,25 +146,25 @@ Two families, used with actual intent — not just "heading font + body font":
 
 | # | Where | Issue | Fix |
 |---|---|---|---|
-| 1 | `Header.jsx:117-133` (desktop nav `<ul>`) | At viewport widths roughly **1100–1400px** (confirmed live at 1280px, fine again by 1920px), the pill nav wraps each multi-word item onto two lines ("About / Me", "Tech / Stack", "Contact / Me"), breaking the pill's shape. | Add `whitespace-nowrap` to the nav `<button>`/`<li>`, or reduce `gap-6`/`text-lg` at the `lg` breakpoint and scale back up past `xl`. |
-| 2 | `PhotoCascade.jsx` + `index.css:142-154` (768px range) | At the tablet breakpoint, two cascade cards visibly overlap mid-scroll with both captions ("Kamniška Bistrica") legible at once, on top of each other — confirmed in a live screenshot, not just a static CSS read. | Re-check the `visibleAhead`/pose math (`PhotoCascade.jsx:20-41`) and the `--card-h`/`--deck-top` values in the `900px` media query against real content height at 768×1024 specifically; the deck may need its own breakpoint between the current "desktop" and "≤900px" states. |
-| 3 | `TextScrollWordReveal.jsx:9` | Resting word opacity (0.18) fails WCAG AA contrast (1.55:1); see §3. | Raise `START_OPACITY` to ~0.45–0.5. |
-| 4 | `PhotoCascade.jsx:83` | `loading={index < 2 ? "eager" : "lazy"}` doesn't actually defer anything — all 5 images (profile-pic 67 KB + 4 travel photos 69–101 KB each, ~420 KB total) fetch immediately on initial page load, confirmed via network trace, because the images sit inside a `position: absolute` container that's already within the visible viewport box (the pinned section), so the browser's lazy-load distance heuristic never kicks in regardless of the `loading` attribute. | Either accept the eager load (it's the About section, which most visitors do reach) and drop the misleading `lazy` value, or gate the later cards behind an `IntersectionObserver`/manual `src` swap so they truly don't fetch until scroll gets close. |
-| 5 | `CertificateCard.jsx:12-16` | The `<img>` has no `loading`, `width`, or `height` attributes — inconsistent with `ProjectCard.jsx:22-27`, which has all three. Also: this component loads the **same full-resolution file** used in the modal (`university-Certificate.webp` is 272 KB) just to render a 256px-tall grid thumbnail. | Add `loading="lazy"` + explicit dimensions; consider a smaller `-thumb` variant for the grid if certificate images grow in number. |
-| 6 | `public/og-image.png` | 413 KB PNG for a social-share image (1162×638) — by far the largest asset in `public/`, and it's fetched by every crawler/unfurler (Slack, LinkedIn, X, iMessage) that renders a link preview, not by real visitors. | Re-export as WebP or a compressed PNG; 1200×630 share images are typically 60–150 KB. |
-| 7 | — | No `public/robots.txt`, no sitemap, no `llms.txt` — Lighthouse SEO flags `robots-txt` and `llms-txt` as failing (score 0) because neither exists. | Add a minimal `robots.txt` (`User-agent: *` / `Allow: /` / `Sitemap: https://haytham-saba.vercel.app/sitemap.xml`) and a one-URL sitemap. Five minutes, direct SEO signal. |
-| 8 | — | No structured data (JSON-LD). A `Person`/`WebSite` schema is what lets Google show a knowledge panel or sitelinks for your name, and costs nothing to add. | Add a `<script type="application/ld+json">` block in `index.html` with `@type: Person`, `name`, `jobTitle`, `url`, `sameAs: [github, linkedin]`. |
-| 9 | `ContactForm.jsx:32-38,45-52` | Name/email inputs have no `autocomplete` attribute — Lighthouse flags this (count 2). Small thing, but it's friction on a form whose entire job is to generate a lead. | `autoComplete="name"` / `autoComplete="email"` on the two inputs. |
-| 10 | `About.jsx:87` (`scrollLength={`${ABOUT_PHOTOS.length * 60 + 40}vh`}`) | On mobile, the pinned About section requires roughly **3.6 viewport heights** of scrolling to pass through (measured live at 375×800: the section's rendered height is 2876px against an 800px viewport). The PhotoCascade content inside it is genuinely animated throughout, but 3.6 screens is a long stretch for one section, and it's the section carrying the site's best piece of writing (see §6) — worth confirming intentionally, not just inherited from the desktop-tuned formula. | Needs a decision, not just a fix: either shorten `scrollLength` specifically on mobile (e.g. a smaller multiplier below the `md` breakpoint), or confirm the current pacing is deliberate after watching it scroll on a real phone. |
+| 1 | `Header.jsx:117-133` (desktop nav `<ul>`) | At viewport widths roughly **1100–1400px** (confirmed live at 1280px, fine again by 1920px), the pill nav wraps each multi-word item onto two lines ("About / Me", "Tech / Stack", "Contact / Me"), breaking the pill's shape. | Add `whitespace-nowrap` to the nav `<button>`/`<li>`, or reduce `gap-6`/`text-lg` at the `lg` breakpoint and scale back up past `xl`. **✅ Fixed** — `whitespace-nowrap` added to both nav variants; re-verified clean at 1280px. |
+| 2 | `PhotoCascade.jsx` + `index.css:142-154` (768px range) | At the tablet breakpoint, two cascade cards visibly overlap mid-scroll with both captions ("Kamniška Bistrica") legible at once, on top of each other — confirmed in a live screenshot, not just a static CSS read. | Re-check the `visibleAhead`/pose math (`PhotoCascade.jsx:20-41`) and the `--card-h`/`--deck-top` values in the `900px` media query against real content height at 768×1024 specifically; the deck may need its own breakpoint between the current "desktop" and "≤900px" states. **✅ Fixed** — root cause was actually breakpoint-independent (a slow `textOpacity` fade-out, matching the component's own code comment), not CSS-dimension-specific: as the deck scrolled continuously between cards, a receding card's caption stayed legible well into the next card's transition. Steepened the fade multiplier `1.8 → 3.2`; re-verified clean at 375/768/1024/1280/1920. |
+| 3 | `TextScrollWordReveal.jsx:9` | Resting word opacity (0.18) fails WCAG AA contrast (1.55:1); see §3. | Raise `START_OPACITY` to ~0.45–0.5. **✅ Fixed** (see §3). |
+| 4 | `PhotoCascade.jsx:83` | `loading={index < 2 ? "eager" : "lazy"}` doesn't actually defer anything — all 5 images (profile-pic 67 KB + 4 travel photos 69–101 KB each, ~420 KB total) fetch immediately on initial page load, confirmed via network trace, because the images sit inside a `position: absolute` container that's already within the visible viewport box (the pinned section), so the browser's lazy-load distance heuristic never kicks in regardless of the `loading` attribute. | Either accept the eager load (it's the About section, which most visitors do reach) and drop the misleading `lazy` value, or gate the later cards behind an `IntersectionObserver`/manual `src` swap so they truly don't fetch until scroll gets close. **✅ Fixed** — replaced with an `IntersectionObserver` on the deck root; confirmed in the Network tab on a clean navigation that the 3 later photos are completely absent from the initial request list. |
+| 5 | `CertificateCard.jsx:12-16` | The `<img>` has no `loading`, `width`, or `height` attributes — inconsistent with `ProjectCard.jsx:22-27`, which has all three. Also: this component loads the **same full-resolution file** used in the modal (`university-Certificate.webp` is 272 KB) just to render a 256px-tall grid thumbnail. | Add `loading="lazy"` + explicit dimensions; consider a smaller `-thumb` variant for the grid if certificate images grow in number. **✅ Fixed** (dimensions/lazy attribute added; the shared-full-res-file note stands as a possible future optimization if the certificate count grows). |
+| 6 | `public/og-image.png` | 413 KB PNG for a social-share image (1162×638) — by far the largest asset in `public/`, and it's fetched by every crawler/unfurler (Slack, LinkedIn, X, iMessage) that renders a link preview, not by real visitors. | Re-export as WebP or a compressed PNG; 1200×630 share images are typically 60–150 KB. **✅ Fixed** — re-encoded as JPEG quality 85, 413,592 → 54,842 bytes. |
+| 7 | — | No `public/robots.txt`, no sitemap, no `llms.txt` — Lighthouse SEO flags `robots-txt` and `llms-txt` as failing (score 0) because neither exists. | Add a minimal `robots.txt` (`User-agent: *` / `Allow: /` / `Sitemap: https://haytham-saba.vercel.app/sitemap.xml`) and a one-URL sitemap. Five minutes, direct SEO signal. **✅ Fixed** — `robots.txt`/`sitemap.xml` added in Round 1; `llms.txt` added in Round 2 and listed in the sitemap. Lighthouse's Agentic Browsing score went 67 → 100. |
+| 8 | — | No structured data (JSON-LD). A `Person`/`WebSite` schema is what lets Google show a knowledge panel or sitelinks for your name, and costs nothing to add. | Add a `<script type="application/ld+json">` block in `index.html` with `@type: Person`, `name`, `jobTitle`, `url`, `sameAs: [github, linkedin]`. **✅ Fixed** — added as a single `@graph` block; validated as parseable JSON. |
+| 9 | `ContactForm.jsx:32-38,45-52` | Name/email inputs have no `autocomplete` attribute — Lighthouse flags this (count 2). Small thing, but it's friction on a form whose entire job is to generate a lead. | `autoComplete="name"` / `autoComplete="email"` on the two inputs. **✅ Fixed**. |
+| 10 | `About.jsx:87` (`scrollLength={`${ABOUT_PHOTOS.length * 60 + 40}vh`}`) | On mobile, the pinned About section requires roughly **3.6 viewport heights** of scrolling to pass through (measured live at 375×800: the section's rendered height is 2876px against an 800px viewport). The PhotoCascade content inside it is genuinely animated throughout, but 3.6 screens is a long stretch for one section, and it's the section carrying the site's best piece of writing (see §6) — worth confirming intentionally, not just inherited from the desktop-tuned formula. | Needs a decision, not just a fix: either shorten `scrollLength` specifically on mobile (e.g. a smaller multiplier below the `md` breakpoint), or confirm the current pacing is deliberate after watching it scroll on a real phone. **⏳ Open — pending your pick** (options proposed separately, see the Status section above). |
 
 ### Polish
 
-- **Console warning on every load**: *"Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly."* This is a Framer Motion `useScroll` warning, most likely from `TextScrollWordReveal.jsx`'s `useScroll({ target: sectionRef })` — worth tracking down even though it doesn't currently break anything, since it indicates a scroll-offset calculation that could silently be wrong on some layouts.
-- **Bundle is one chunk.** `npm run build` outputs a single `400.71 kB` (`132.11 kB` gzip) JS bundle plus one small lazy `CertificateModal` chunk — everything else (React Router, Lenis, Framer Motion, Formspree, the entire icon set) ships on first load for what is, functionally, a single scrolling page. For a landing-page-style site, a `150 kB` gzip budget is the usual target — this is already under that (132 kB), but there's room: `react-router-dom` (pulled in solely for a catch-all 404) is a reasonable candidate to drop in favor of a plain "page not found" render with no router at all, if the 404 page isn't load-bearing for anything.
-- **`@studio-freight/lenis` + `@studio-freight/react-lenis`** are the pre-rename packages — Studio Freight's smooth-scroll library is now published simply as `lenis` (with its own React adapter). Not urgent, but worth knowing before the next dependency bump, since the old scoped packages may stop receiving updates.
-- **Two near-identical button components** (`GreenButton.jsx`, `OutlineButton.jsx`) — see §5. Candidate for a single `Button` with a `variant` prop.
-- **`StarsBackground.jsx:47-61`** regenerates the entire star/meteor field (density based on `window.innerWidth * innerHeight`) on every `resize` event with no debounce — on a laggy resize (dragging a window edge) this recomputes potentially hundreds of random positions many times a second. Low risk given it's resize-only, but a cheap debounce/`requestAnimationFrame` throttle would remove the risk entirely.
-- **`StaticData.js:146,158,177,188,200`** dead `featured` field — see §2.
+- **Console warning on every load**: *"Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly."* This is a Framer Motion `useScroll` warning, most likely from `TextScrollWordReveal.jsx`'s `useScroll({ target: sectionRef })` — worth tracking down even though it doesn't currently break anything, since it indicates a scroll-offset calculation that could silently be wrong on some layouts. **✅ Fixed** — root cause confirmed in Framer Motion's own source: `useScroll({ target })` without an explicit `container` defaults to `document.scrollingElement` (`<html>`), which is `position: static` by default. Added `html { position: relative; }`; confirmed live that the warning no longer appears.
+- **Bundle is one chunk.** `npm run build` outputs a single `400.71 kB` (`132.11 kB` gzip) JS bundle plus one small lazy `CertificateModal` chunk — everything else (React Router, Lenis, Framer Motion, Formspree, the entire icon set) ships on first load for what is, functionally, a single scrolling page. For a landing-page-style site, a `150 kB` gzip budget is the usual target — this is already under that (132 kB), but there's room: `react-router-dom` (pulled in solely for a catch-all 404) is a reasonable candidate to drop in favor of a plain "page not found" render with no router at all, if the 404 page isn't load-bearing for anything. *(Not yet addressed — out of scope for Round 2, still a candidate for a future round.)*
+- **`@studio-freight/lenis` + `@studio-freight/react-lenis`** are the pre-rename packages — Studio Freight's smooth-scroll library is now published simply as `lenis` (with its own React adapter). Not urgent, but worth knowing before the next dependency bump, since the old scoped packages may stop receiving updates. *(Not yet addressed.)*
+- **Two near-identical button components** (`GreenButton.jsx`, `OutlineButton.jsx`) — see §5. Candidate for a single `Button` with a `variant` prop. **✅ Fixed**.
+- **`StarsBackground.jsx:47-61`** regenerates the entire star/meteor field (density based on `window.innerWidth * innerHeight`) on every `resize` event with no debounce — on a laggy resize (dragging a window edge) this recomputes potentially hundreds of random positions many times a second. Low risk given it's resize-only, but a cheap debounce/`requestAnimationFrame` throttle would remove the risk entirely. *(Not yet addressed — low priority, left for a future round.)*
+- **`StaticData.js:146,158,177,188,200`** dead `featured` field — see §2. **⏳ Open — pending your OK.**
 
 ---
 
@@ -162,8 +173,8 @@ Two families, used with actual intent — not just "heading font + body font":
 - **Build**: clean, no warnings. `vite build` → `821 modules transformed`, `13.97s`.
 - **JS**: `400.71 kB` raw / `132.11 kB` gzip in one bundle + a `1.63 kB` lazy chunk for `CertificateModal`. Under the 150 kB gzip landing-page budget, but close enough that trimming `react-router-dom` (see Polish above) would give real headroom.
 - **CSS**: `31.04 kB` raw / `6.58 kB` gzip — fine.
-- **Images**: total `public/` image weight is ~1.1 MB across 19 files. Individually most are reasonably sized (tech-stack icons are 3–7 KB each), but: `og-image.png` (413 KB), `university-Certificate.webp` (272 KB), and the four About travel photos (69–101 KB each, all loading at once — see Important #4) are the real weight. **Fixing just these two things (og-image + lazy-loading the About photos properly) removes roughly 650 KB from what loads before a visitor scrolls past the hero.**
-- **Lighthouse (mobile, dev server)**: Accessibility 96, Best Practices 100, SEO 92, Agentic Browsing 67. (Performance category wasn't scored by this audit's Lighthouse run — dev-server timing isn't representative of production; re-run Lighthouse against the deployed Vercel URL for real Core Web Vitals numbers.)
+- **Images**: total `public/` image weight is ~1.1 MB across 19 files. Individually most are reasonably sized (tech-stack icons are 3–7 KB each), but: `og-image.png` (413 KB), `university-Certificate.webp` (272 KB), and the four About travel photos (69–101 KB each, all loading at once — see Important #4) are the real weight. **Fixing just these two things (og-image + lazy-loading the About photos properly) removes roughly 650 KB from what loads before a visitor scrolls past the hero.** **✅ Both fixed** (og-image now 55 KB; the 3 later About photos no longer load until scroll approaches).
+- **Lighthouse (mobile, dev server)**: Accessibility 96, Best Practices 100, SEO 92, Agentic Browsing 67. (Performance category wasn't scored by this audit's Lighthouse run — dev-server timing isn't representative of production; re-run Lighthouse against the deployed Vercel URL for real Core Web Vitals numbers.) **Updated, production preview, after Round 2: Accessibility 100, Best Practices 96 (see Status section — the 4-point gap is a local-only Vercel Analytics 404, not fixable outside the real deployment), SEO 100, Agentic Browsing 100.** This tool's Lighthouse integration doesn't score the Performance category at all (confirmed: it hard-codes `onlyCategories` to exclude it); a real Chrome performance trace against the production preview instead measured **LCP 567 ms, CLS 0.03** — both comfortably inside Google's "good" thresholds, though unthrottled on localhost so directional, not a lab-standard score.
 - **Fonts**: Gilroy self-hosted as `.woff2` with `font-display: swap` (`index.css:13-26`) — correct. Cormorant loaded non-blocking via the `media="print"` swap trick — correct. Two font families total, within the usual "max two" guidance.
 - **Animation**: Framer Motion usage is almost entirely `transform`/`opacity` (compositor-friendly) — `FloatingIcon`, `PhotoCascade`, `ProfileRing` all animate `x`/`y`/`scale`/`rotate`/`opacity`, not layout properties. No animated `width`/`height`/`top`/`left` found in the audited components except `FloatingIcon.jsx:45-61`, which animates `top`/`left` for the *initial fly-out-from-center* placement only (not a continuous animation) — acceptable given it's a one-time entrance, not a loop.
 
@@ -178,10 +189,10 @@ Strong baseline already in place:
 - `<main>` landmark present (per recent commit history) and a single `<h1>` in the Hero (`Hero.jsx:128`, using `display:contents` to keep the visual layout while keeping correct heading semantics).
 
 Gaps:
-- **No skip-to-content link.** Keyboard/screen-reader users must tab through the home icon and the full nav list before reaching page content on every page load. A visually-hidden "Skip to main content" link anchored to `<main>` is a standard, cheap fix.
-- **Color contrast** — see §3/§8 Important #3 (the scroll-reveal text).
-- **Form autocomplete** — see §8 Important #9.
-- The mobile fullscreen nav (`Header.jsx:216-249`) doesn't trap focus the way the certificate modal does — a keyboard user can Tab out of the open mobile menu into whatever's behind it (nothing visible, but still reachable). Lower priority than the modal since the menu is full-screen and opaque, but worth matching the same focus-trap pattern used in `CertificateModal.jsx` for consistency.
+- **No skip-to-content link.** Keyboard/screen-reader users must tab through the home icon and the full nav list before reaching page content on every page load. A visually-hidden "Skip to main content" link anchored to `<main>` is a standard, cheap fix. **✅ Fixed** — added in `Home.jsx`, visually hidden until focused.
+- **Color contrast** — see §3/§8 Important #3 (the scroll-reveal text). **✅ Fixed.**
+- **Form autocomplete** — see §8 Important #9. **✅ Fixed.**
+- The mobile fullscreen nav (`Header.jsx:216-249`) doesn't trap focus the way the certificate modal does — a keyboard user can Tab out of the open mobile menu into whatever's behind it (nothing visible, but still reachable). Lower priority than the modal since the menu is full-screen and opaque, but worth matching the same focus-trap pattern used in `CertificateModal.jsx` for consistency. **✅ Fixed** — same pattern reused (capture trigger, focus the close button, trap Tab/Shift+Tab, Escape-to-close, restore focus on close); verified live that both Tab directions wrap correctly and Escape returns focus to the hamburger button.
 
 ---
 
@@ -192,11 +203,12 @@ Gaps:
 | `<title>`, meta description | Present, reasonable (`index.html:7,22-23`) |
 | Canonical URL | Present (`index.html:24`) |
 | Open Graph (title/description/type/url/image+dims) | Present and complete (`index.html:27-34`) |
-| Twitter Card meta | **Missing** — OG tags alone render fine on most platforms, but an explicit `twitter:card`/`twitter:title`/`twitter:image` guarantees the X/Twitter preview instead of relying on OG fallback |
-| Favicon | PNG only (`index.html:9-10`) — no SVG favicon, no `manifest.json`/web-app-icons. Minor; PNG works everywhere. |
-| `robots.txt` | **Missing** |
-| Sitemap | **Missing** |
-| Structured data (JSON-LD) | **Missing** |
+| Twitter Card meta | ~~**Missing**~~ **✅ Fixed** — `twitter:card`/`title`/`description`/`image` added |
+| Favicon | PNG only (`index.html:9-10`) — no SVG favicon, no `manifest.json`/web-app-icons. Minor; PNG works everywhere. *(Not addressed — low priority.)* |
+| `robots.txt` | ~~**Missing**~~ **✅ Fixed** |
+| Sitemap | ~~**Missing**~~ **✅ Fixed** — now also lists `/llms.txt` |
+| `llms.txt` | **✅ Added** (Round 2) — Lighthouse's Agentic Browsing score went 67 → 100 |
+| Structured data (JSON-LD) | ~~**Missing**~~ **✅ Fixed** — `Person` + `WebSite` `@graph`, validated as parseable JSON |
 | `lang` attribute | Present, correct (`index.html:2`) |
 
 ---
@@ -240,28 +252,29 @@ Gaps:
 - Before: *"A Luxury e-commerce platform built with React, JavaScript, TailwindCSS, Framer Motion, for seamless shopping experiences."*
 - After: *"Rebuilt a luxury e-commerce storefront around motion-driven product reveals instead of static grids — the brief was 'make it feel expensive,' not just 'make it work.'"*
 
-### Quick wins (under 30 minutes each)
+### Quick wins (under 30 minutes each) — ✅ all done (Round 1)
 
-1. Fix `index.html:20` theme-color to `#0c0c0c` (matches actual background).
-2. Add `robots.txt` + a one-URL sitemap.
-3. Raise `TextScrollWordReveal.jsx:9`'s `START_OPACITY` from `0.18` to `0.5`.
-4. Add `autoComplete="name"` / `"email"` to the two contact form inputs.
-5. Add `whitespace-nowrap` to the nav items to stop the 1280px wrap.
-6. Add `loading="lazy"` + `width`/`height` to `CertificateCard.jsx`'s `<img>`.
-7. Fix the `rgb(130,224,171)` → `rgb(130,224,170)` typo in `GridLines.jsx`.
-8. Re-export `og-image.png` as a compressed WebP/PNG under 150 KB.
+1. ✅ Fix `index.html:20` theme-color to `#0c0c0c` (matches actual background).
+2. ✅ Add `robots.txt` + a one-URL sitemap.
+3. ✅ Raise `TextScrollWordReveal.jsx:9`'s `START_OPACITY` from `0.18` to `0.5`.
+4. ✅ Add `autoComplete="name"` / `"email"` to the two contact form inputs.
+5. ✅ Add `whitespace-nowrap` to the nav items to stop the 1280px wrap.
+6. ✅ Add `loading="lazy"` + `width`/`height` to `CertificateCard.jsx`'s `<img>`.
+7. ✅ Fix the `rgb(130,224,171)` → `rgb(130,224,170)` typo in `GridLines.jsx`.
+8. ✅ Re-export `og-image.png` as a compressed WebP/PNG under 150 KB.
 
-*(The dead `featured` field in `StaticData.js` is intentionally left alone — wiring it up is scheduled for Phase 2, not deleted.)*
+*(The dead `featured` field in `StaticData.js` is intentionally left alone — wiring it up needs your OK, see the Status section above.)*
 
 ---
 
 ## 14. Prioritized Action Plan
 
-**Phase 1 — Quick wins** *(all listed with exact fixes above in §13)*
-theme-color fix, robots.txt/sitemap, contrast fix, autocomplete, nav wrap, certificate image attrs, color typo, og-image compression, dead-field cleanup.
+**Phase 1 — Quick wins** — ✅ **done**
+theme-color fix, robots.txt/sitemap, contrast fix, autocomplete, nav wrap, certificate image attrs, color typo, og-image compression, dead-field cleanup (deliberately skipped, not deleted).
 
-**Phase 2 — Important fixes** *(§8 Important list)*
-Fix the 768px PhotoCascade card-overlap bug (needs live-scroll debugging, not just a CSS read), resolve the About-photos lazy-loading gap, decide and fix the mobile About-section scroll length (~3.6 viewport heights — §8 Important #10), wire up the `featured` field on projects, add structured data (JSON-LD), track down the Framer Motion console warning, consolidate `GreenButton`/`OutlineButton` into one `Button` component.
+**Phase 2 — Important fixes** — ✅ **done, except two open decisions**
+✅ Fixed the 768px PhotoCascade card-overlap bug (real root cause: slow caption fade-out, not a CSS-dimension issue — fixed at the source, verified across all 5 breakpoints). ✅ Resolved the About-photos lazy-loading gap with a real `IntersectionObserver`. ✅ Added structured data (JSON-LD). ✅ Tracked down and fixed the Framer Motion console warning. ✅ Consolidated `GreenButton`/`OutlineButton` into one `Button` component, all usages updated and visually verified. ✅ Added the mobile-menu focus trap. ✅ Added `llms.txt` (not originally scoped for Phase 2, added in Round 2 alongside it).
+⏳ **Still open**: deciding and fixing the mobile About-section scroll length (~3.6 viewport heights — §8 Important #10), and wiring up the `featured` field on projects — both are design decisions needing your pick, not unilateral fixes; proposals sent separately.
 
-**Phase 3 — Bigger features** *(§13)*
+**Phase 3 — Bigger features** *(§13, not started)*
 Project case studies (the highest-leverage single change for your stated "Product Engineer" positioning), "How I work" section, and whichever design direction from §13 you want to pursue to give the site a more clearly stated identity beyond "dark portfolio with green accents."
