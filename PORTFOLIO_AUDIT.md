@@ -4,13 +4,13 @@
 
 ## Status after Round 2
 
-**Phase 1 (quick wins) and Phase 2's "do these directly" items are both done** — 18 commits across two rounds, committed to `master` but not pushed (per instruction). Lighthouse on the production preview (`npm run build && npm run preview`): **Accessibility 100, SEO 100, Best Practices 96** (the one point under 100 is `/_vercel/insights/script.js` 404ing, which only happens on `localhost` — Vercel Analytics has no endpoint to answer that locally; it resolves on the real deployment), **Agentic Browsing 100** (was 67, fixed by adding `llms.txt`).
+**Everything from Phase 1 and Phase 2 is done**, including the two items that were left open for a decision — 22 commits across two rounds, committed to `master` but not pushed (per instruction). Lighthouse on the production preview (`npm run build && npm run preview`), confirmed after every round of changes: **Accessibility 100, SEO 100, Best Practices 96** (the one point under 100 is `/_vercel/insights/script.js` 404ing, which only happens on `localhost` — Vercel Analytics has no endpoint to answer that locally; it resolves on the real deployment), **Agentic Browsing 100** (was 67, fixed by adding `llms.txt`).
 
-Two items are still **open, deliberately** — they're design decisions, not bugs:
-1. The mobile About-section scroll length (~3.6 viewport heights) — needs your pick between options, not a unilateral fix.
-2. Wiring up the `featured` field — needs your OK on which 1–2 projects to feature.
+The two design decisions were resolved as follows:
+1. **Mobile About-section scroll length** — shortened responsively (below the same 900px breakpoint PhotoCascade already uses: `40vh/photo + 30vh` instead of `60vh/photo + 40vh`), *and* the bio text's word-reveal now finishes by scroll progress 0.5 on every screen size (not just mobile), so the full statement is readable well before the photo deck finishes cascading.
+2. **`featured` field** — wired up: `true` on HabitFlow and Kova Studio only (Vermera set to `false`). `Projects.jsx` now renders a featured row first, then the regular grid (Vermera, Lights Up, Secret Santa, HireMeCard). HireMeCard spans the full row at `lg+` as a horizontal band instead of sitting orphaned in a 4-items-in-3-columns grid.
 
-Everything else originally flagged as Important or a Quick Win is fixed; see the inline **✅ Fixed** notes throughout.
+See the inline **✅ Fixed** notes throughout for every individual finding.
 
 ---
 
@@ -53,7 +53,7 @@ This organization makes sense: `layout` (chrome) vs `sections` (content) vs `ui`
 **Data flow**: everything is hardcoded JS in `src/data/StaticData.js` (239 lines) — no CMS, no MDX, no fetch. That's appropriate for a portfolio this size; don't add a CMS layer for 5 projects and 3 certificates.
 
 **Remaining dead code:**
-- `StaticData.js:146,158,177,188,200` — every project object carries `featured: true/false`, but `Projects.jsx:26` (`<ProjectCard key={project.title} project={project} />`) never passes it through, and `ProjectCard.jsx:13` only reads a `featured` **prop**, never `project.featured`. The field has been inert since the last audit and still is. Either wire it up (e.g., render featured projects larger, as `ProjectCard.jsx`'s own `featured` prop branch already half-supports) or delete it from the data. **⏳ Open — pending your OK** (Round 2 asked before touching this; see the Status section above). Currently `featured: true` on HabitFlow, Vermera, and Kova Studio; `false` on Lights Up and Secret Santa Generator — proposal for narrowing to 1–2 sent separately.
+- `StaticData.js:146,158,177,188,200` — every project object carries `featured: true/false`, but `Projects.jsx:26` (`<ProjectCard key={project.title} project={project} />`) never passes it through, and `ProjectCard.jsx:13` only reads a `featured` **prop**, never `project.featured`. The field has been inert since the last audit and still is. Either wire it up (e.g., render featured projects larger, as `ProjectCard.jsx`'s own `featured` prop branch already half-supports) or delete it from the data. **✅ Fixed** — `featured: true` on HabitFlow and Kova Studio, `false` on Vermera (alongside the already-`false` Lights Up and Secret Santa). `Projects.jsx` now filters on it to render a featured row first, then the regular grid.
 - `index.html:37` — `<body class="bg-white text-primary-900">`. The root `<div id="root">` immediately covers the viewport with `bg-darkBackground`, so this body styling is never seen. Harmless, but misleading if someone edits it expecting an effect.
 
 **Routing**: `react-router-dom` 7.8 is pulled in for exactly one job — a catch-all 404 (`App.jsx:11-14`) on what is otherwise a single scrolling page with Lenis-driven anchor scroll (`Header.jsx:35-41`, `Footer.jsx:31-33`). That's a real dependency (and real KB) for one route; see §9.
@@ -155,7 +155,7 @@ Two families, used with actual intent — not just "heading font + body font":
 | 7 | — | No `public/robots.txt`, no sitemap, no `llms.txt` — Lighthouse SEO flags `robots-txt` and `llms-txt` as failing (score 0) because neither exists. | Add a minimal `robots.txt` (`User-agent: *` / `Allow: /` / `Sitemap: https://haytham-saba.vercel.app/sitemap.xml`) and a one-URL sitemap. Five minutes, direct SEO signal. **✅ Fixed** — `robots.txt`/`sitemap.xml` added in Round 1; `llms.txt` added in Round 2 and listed in the sitemap. Lighthouse's Agentic Browsing score went 67 → 100. |
 | 8 | — | No structured data (JSON-LD). A `Person`/`WebSite` schema is what lets Google show a knowledge panel or sitelinks for your name, and costs nothing to add. | Add a `<script type="application/ld+json">` block in `index.html` with `@type: Person`, `name`, `jobTitle`, `url`, `sameAs: [github, linkedin]`. **✅ Fixed** — added as a single `@graph` block; validated as parseable JSON. |
 | 9 | `ContactForm.jsx:32-38,45-52` | Name/email inputs have no `autocomplete` attribute — Lighthouse flags this (count 2). Small thing, but it's friction on a form whose entire job is to generate a lead. | `autoComplete="name"` / `autoComplete="email"` on the two inputs. **✅ Fixed**. |
-| 10 | `About.jsx:87` (`scrollLength={`${ABOUT_PHOTOS.length * 60 + 40}vh`}`) | On mobile, the pinned About section requires roughly **3.6 viewport heights** of scrolling to pass through (measured live at 375×800: the section's rendered height is 2876px against an 800px viewport). The PhotoCascade content inside it is genuinely animated throughout, but 3.6 screens is a long stretch for one section, and it's the section carrying the site's best piece of writing (see §6) — worth confirming intentionally, not just inherited from the desktop-tuned formula. | Needs a decision, not just a fix: either shorten `scrollLength` specifically on mobile (e.g. a smaller multiplier below the `md` breakpoint), or confirm the current pacing is deliberate after watching it scroll on a real phone. **⏳ Open — pending your pick** (options proposed separately, see the Status section above). |
+| 10 | `About.jsx:87` (`scrollLength={`${ABOUT_PHOTOS.length * 60 + 40}vh`}`) | On mobile, the pinned About section requires roughly **3.6 viewport heights** of scrolling to pass through (measured live at 375×800: the section's rendered height is 2876px against an 800px viewport). The PhotoCascade content inside it is genuinely animated throughout, but 3.6 screens is a long stretch for one section, and it's the section carrying the site's best piece of writing (see §6) — worth confirming intentionally, not just inherited from the desktop-tuned formula. | Needs a decision, not just a fix: either shorten `scrollLength` specifically on mobile (e.g. a smaller multiplier below the `md` breakpoint), or confirm the current pacing is deliberate after watching it scroll on a real phone. **✅ Fixed** — `scrollLength` is now responsive (shorter below the same 900px breakpoint PhotoCascade's compact cards use, cutting the 375px section height to 2070px, ~28% shorter), and `TextScrollWordReveal`'s word-reveal window was also halved so the full statement finishes revealing by scroll progress 0.5 on every screen size, not just mobile. |
 
 ### Polish
 
@@ -164,7 +164,7 @@ Two families, used with actual intent — not just "heading font + body font":
 - **`@studio-freight/lenis` + `@studio-freight/react-lenis`** are the pre-rename packages — Studio Freight's smooth-scroll library is now published simply as `lenis` (with its own React adapter). Not urgent, but worth knowing before the next dependency bump, since the old scoped packages may stop receiving updates. *(Not yet addressed.)*
 - **Two near-identical button components** (`GreenButton.jsx`, `OutlineButton.jsx`) — see §5. Candidate for a single `Button` with a `variant` prop. **✅ Fixed**.
 - **`StarsBackground.jsx:47-61`** regenerates the entire star/meteor field (density based on `window.innerWidth * innerHeight`) on every `resize` event with no debounce — on a laggy resize (dragging a window edge) this recomputes potentially hundreds of random positions many times a second. Low risk given it's resize-only, but a cheap debounce/`requestAnimationFrame` throttle would remove the risk entirely. *(Not yet addressed — low priority, left for a future round.)*
-- **`StaticData.js:146,158,177,188,200`** dead `featured` field — see §2. **⏳ Open — pending your OK.**
+- **`StaticData.js:146,158,177,188,200`** dead `featured` field — see §2. **✅ Fixed.**
 
 ---
 
@@ -263,7 +263,7 @@ Gaps:
 7. ✅ Fix the `rgb(130,224,171)` → `rgb(130,224,170)` typo in `GridLines.jsx`.
 8. ✅ Re-export `og-image.png` as a compressed WebP/PNG under 150 KB.
 
-*(The dead `featured` field in `StaticData.js` is intentionally left alone — wiring it up needs your OK, see the Status section above.)*
+*(The dead `featured` field in `StaticData.js` is now wired up — see the Status section above.)*
 
 ---
 
@@ -272,9 +272,8 @@ Gaps:
 **Phase 1 — Quick wins** — ✅ **done**
 theme-color fix, robots.txt/sitemap, contrast fix, autocomplete, nav wrap, certificate image attrs, color typo, og-image compression, dead-field cleanup (deliberately skipped, not deleted).
 
-**Phase 2 — Important fixes** — ✅ **done, except two open decisions**
-✅ Fixed the 768px PhotoCascade card-overlap bug (real root cause: slow caption fade-out, not a CSS-dimension issue — fixed at the source, verified across all 5 breakpoints). ✅ Resolved the About-photos lazy-loading gap with a real `IntersectionObserver`. ✅ Added structured data (JSON-LD). ✅ Tracked down and fixed the Framer Motion console warning. ✅ Consolidated `GreenButton`/`OutlineButton` into one `Button` component, all usages updated and visually verified. ✅ Added the mobile-menu focus trap. ✅ Added `llms.txt` (not originally scoped for Phase 2, added in Round 2 alongside it).
-⏳ **Still open**: deciding and fixing the mobile About-section scroll length (~3.6 viewport heights — §8 Important #10), and wiring up the `featured` field on projects — both are design decisions needing your pick, not unilateral fixes; proposals sent separately.
+**Phase 2 — Important fixes** — ✅ **all done, including both design decisions**
+✅ Fixed the 768px PhotoCascade card-overlap bug (real root cause: slow caption fade-out, not a CSS-dimension issue — fixed at the source, verified across all 5 breakpoints). ✅ Resolved the About-photos lazy-loading gap with a real `IntersectionObserver`. ✅ Added structured data (JSON-LD). ✅ Tracked down and fixed the Framer Motion console warning. ✅ Consolidated `GreenButton`/`OutlineButton` into one `Button` component, all usages updated and visually verified. ✅ Added the mobile-menu focus trap. ✅ Added `llms.txt` (not originally scoped for Phase 2, added in Round 2 alongside it). ✅ Shortened the mobile About-section scroll length and re-paced the text reveal (§8 Important #10). ✅ Wired up the `featured` field, with HireMeCard restructured into a full-width `lg+` band to avoid a grid orphan.
 
 **Phase 3 — Bigger features** *(§13, not started)*
 Project case studies (the highest-leverage single change for your stated "Product Engineer" positioning), "How I work" section, and whichever design direction from §13 you want to pursue to give the site a more clearly stated identity beyond "dark portfolio with green accents."
