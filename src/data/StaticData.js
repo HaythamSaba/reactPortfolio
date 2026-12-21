@@ -153,7 +153,7 @@ export const projects = [
     link: "https://vermera.vercel.app/",
     git: "vermera",
     type: "Frontend",
-    featured: true,
+    featured: false,
     progress: false,
   },
   {
