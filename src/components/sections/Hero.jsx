@@ -17,8 +17,7 @@ import TypeWriter from "../ui/TypeWriter";
 import ProfileRing from "../ui/ProfileRing";
 import GridLines from "../ui/GridLines";
 import ShimmerLine from "../ui/ShimmerLine";
-import GreenButton from "../ui/GreenButton";
-import OutlineButton from "../ui/OutlineButton";
+import Button from "../ui/Button";
 
 function Hero() {
   const lenis = useLenis();
@@ -186,7 +185,8 @@ function Hero() {
 
           {/* Buttons — land after the description finishes, not before it */}
           <div className="flex gap-4 flex-wrap justify-center">
-            <GreenButton
+            <Button
+              variant="solid"
               text="Contact Me"
               onClick={() => handleScroll("#contact")}
               initial={skipIntro ? false : { opacity: 0, y: 30 }}
@@ -198,7 +198,8 @@ function Hero() {
                 stiffness: 200,
               }}
             />
-            <OutlineButton
+            <Button
+              variant="outline"
               text="View Projects"
               onClick={() => handleScroll("#projects")}
               initial={skipIntro ? false : { opacity: 0, y: 30 }}

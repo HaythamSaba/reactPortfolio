@@ -2,8 +2,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useLenis } from "@studio-freight/react-lenis";
 import { itemVariants } from "../data/Animation";
-import GreenButton from "../components/ui/GreenButton";
-import OutlineButton from "../components/ui/OutlineButton";
+import Button from "../components/ui/Button";
 // ✅ Variants outside component
 const containerVariants = {
   hidden: {},
@@ -87,10 +86,10 @@ export default function NotFound() {
           variants={itemVariants}
         >
           {/* Go Home */}
-          <GreenButton text="Back to Home" onClick={() => navigate("/")} />
+          <Button variant="solid" text="Back to Home" onClick={() => navigate("/")} />
 
           {/* Go Back */}
-          <OutlineButton text="Go Back" onClick={() => navigate(-1)} />
+          <Button variant="outline" text="Go Back" onClick={() => navigate(-1)} />
         </motion.div>
 
         {/* Bottom hint */}

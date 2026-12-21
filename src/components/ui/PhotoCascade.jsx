@@ -1,4 +1,12 @@
 import { motion, useReducedMotion, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+
+// How far (in px) below the viewport the deck can be before the remaining
+// photos (index >= EAGER_COUNT) start fetching. Large enough that they're
+// ready well before scroll reaches them, small enough that they don't load
+// on initial page view like the eager ones do.
+const LAZY_ROOT_MARGIN = "0px";
+const EAGER_COUNT = 2;
 
 const pad = (n) => String(n).padStart(2, "0");
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -43,7 +51,7 @@ function cardPose(d, visibleAhead) {
 const CARD_FACE_CLASSES =
   "photo-cascade__card rounded-3xl overflow-hidden";
 
-function CascadeCard({ photo, index, count, active }) {
+function CascadeCard({ photo, index, count, active, canLoadRest }) {
   const d = useTransform(active, (a) => index - a);
   // Keep at least 1.5 "active steps" of buffer before the deck's final card
   // can start appearing, however short the deck is.
@@ -62,29 +70,35 @@ function CascadeCard({ photo, index, count, active }) {
   // text from a card 1-2 steps away appear to float in front of its
   // neighbor. Cutting text opacity to 0 well before the card itself fades
   // keeps only the upright (near-crest) card's text legible.
-  const textOpacity = useTransform(d, (v) => clamp(1 - Math.abs(v) * 1.8, 0, 1));
+  const textOpacity = useTransform(d, (v) => clamp(1 - Math.abs(v) * 3.2, 0, 1));
 
   return (
     <motion.figure
       className={CARD_FACE_CLASSES}
       style={{ y, z, rotateX, scale, opacity, zIndex }}
     >
-      <CardFace photo={photo} index={index} count={count} textOpacity={textOpacity} />
+      <CardFace
+        photo={photo}
+        index={index}
+        count={count}
+        textOpacity={textOpacity}
+        canLoadRest={canLoadRest}
+      />
     </motion.figure>
   );
 }
 
-function CardFace({ photo, index, count, textOpacity }) {
+function CardFace({ photo, index, count, textOpacity, canLoadRest = true }) {
+  const shouldLoad = index < EAGER_COUNT || canLoadRest;
+
   return (
     <>
       <img
-        src={photo.src}
+        {...(shouldLoad ? { src: photo.src } : {})}
         alt={photo.alt}
-        loading={index < 2 ? "eager" : "lazy"}
         decoding="async"
         draggable={false}
         className="absolute inset-0 h-full w-full select-none object-cover"
-      
       />
       <div className="photo-cascade__shade pointer-events-none absolute inset-0" aria-hidden="true" />
 
@@ -138,16 +152,41 @@ function PhotoCascade({ photos, progress }) {
   const counter = useTransform(active, (a) => pad(Math.round(a) + 1));
   const place = useTransform(active, (a) => photos[Math.round(a)]?.place ?? "");
 
+  const rootRef = useRef(null);
+  const [canLoadRest, setCanLoadRest] = useState(false);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setCanLoadRest(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setCanLoadRest(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: LAZY_ROOT_MARGIN },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   if (reducedMotion) {
     return (
       <ul
+        ref={rootRef}
         className="grid w-full max-w-[340px] grid-cols-2 list-none gap-3 p-0"
         role="list"
       >
         {photos.map((photo, index) => (
           <li key={photo.src}>
             <figure className={`${CARD_FACE_CLASSES} relative inset-auto aspect-[4/5] h-auto w-full`}>
-              <CardFace photo={photo} index={index} count={count} />
+              <CardFace photo={photo} index={index} count={count} canLoadRest={canLoadRest} />
             </figure>
           </li>
         ))}
@@ -156,7 +195,7 @@ function PhotoCascade({ photos, progress }) {
   }
 
   return (
-    <div className="photo-cascade w-[450px] max-w-[90vw] h-[350px]">
+    <div ref={rootRef} className="photo-cascade w-[450px] max-w-[90vw] h-[350px]">
       <div className="mb-1 hidden items-baseline gap-2 text-xs tracking-widest text-slate-400 uppercase md:flex">
         <motion.span className="text-3xl font-bold tracking-tight text-primary-400 tabular-nums">
           {counter}
@@ -181,6 +220,7 @@ function PhotoCascade({ photos, progress }) {
               index={index}
               count={count}
               active={active}
+              canLoadRest={canLoadRest}
             />
           ))}
         </div>

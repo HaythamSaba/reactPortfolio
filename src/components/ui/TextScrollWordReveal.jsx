@@ -7,8 +7,12 @@ import {
 import { Fragment, useRef } from "react";
 
 const START_OPACITY = 0.5;
-const SPREAD = 0.8;
-const WORD_DURATION = 0.22;
+// Previously 0.8/0.22 (last word finished revealing at progress ~1, i.e. the
+// very end of the section's scroll). Halved so the full statement finishes
+// revealing by progress 0.5 -- readable well before the photo deck does --
+// while the deck itself keeps cascading through the second half.
+const SPREAD = 0.4;
+const WORD_DURATION = 0.1;
 
 function getWordProgressRange(index, count) {
   const start = count <= 1 ? 0 : (index / (count - 1)) * SPREAD;

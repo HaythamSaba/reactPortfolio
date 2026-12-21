@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useLenis } from "@studio-freight/react-lenis";
-import GreenButton from "../ui/GreenButton";
+import Button from "../ui/Button";
 import SectionHeader from "../ui/SectionHeader";
 import SectionLayout from "../layout/SectionLayout";
 import { MdLocationIcon, PhoneIcon, ReactIcon } from "../icons/TechIcons";
 import { cardParentVariants, itemVariants } from "../../data/Animation";
 import TextScrollWordReveal from "../ui/TextScrollWordReveal";
 import PhotoCascade from "../ui/PhotoCascade";
-import OutlineButton from "../ui/OutlineButton";
 
-const MotionGreenButton = motion.create(GreenButton);
+const MotionButton = motion.create(Button);
 
 const quickFacts = [
   { icon: MdLocationIcon, label: "Ljubljana, Slovenia" },
@@ -67,8 +67,33 @@ const ABOUT_PHOTOS = [
   },
 ];
 
+// Matches PhotoCascade's own compact-card breakpoint (index.css's
+// `@media (max-width: 900px)`), so the scroll distance and the card size it
+// paces shrink together instead of switching at different points.
+const COMPACT_DECK_QUERY = "(max-width: 900px)";
+
+function useAboutScrollLength(photoCount) {
+  const [isCompact, setIsCompact] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia(COMPACT_DECK_QUERY).matches,
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia(COMPACT_DECK_QUERY);
+    const handleChange = (e) => setIsCompact(e.matches);
+    mql.addEventListener("change", handleChange);
+    return () => mql.removeEventListener("change", handleChange);
+  }, []);
+
+  return isCompact
+    ? `${photoCount * 40 + 30}vh`
+    : `${photoCount * 60 + 40}vh`;
+}
+
 function About() {
   const lenis = useLenis();
+  const scrollLength = useAboutScrollLength(ABOUT_PHOTOS.length);
 
   const handleScroll = (href) => {
     if (lenis) {
@@ -84,7 +109,7 @@ function About() {
       {/* Bio reveals word-by-word while the photo stays pinned beside it */}
       <TextScrollWordReveal
         statement={STATEMENT}
-        scrollLength={`${ABOUT_PHOTOS.length * 60 + 40}vh`}
+        scrollLength={scrollLength}
         image={(progress) => (
           <PhotoCascade photos={ABOUT_PHOTOS} progress={progress} />
         )}
@@ -117,12 +142,14 @@ function About() {
           className="flex gap-4 flex-wrap justify-center"
           variants={itemVariants}
         >
-          <MotionGreenButton
+          <MotionButton
+            variant="solid"
             text="Download my CV"
             href="/Haytham_Saba_CV.pdf"
             download="Haytham_Saba_CV.pdf"
           />
-          <OutlineButton
+          <Button
+            variant="outline"
             text="Get in Touch"
             onClick={() => handleScroll("#contact")}
           />
