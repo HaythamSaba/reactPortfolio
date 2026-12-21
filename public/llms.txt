@@ -1,4 +1,4 @@
-# Haytham Saba — Frontend Developer
+# Haytham Saba - Frontend Developer
 
 > Frontend developer based in Ljubljana, Slovenia, building fast, accessible React interfaces. Open to frontend and full-stack roles in Slovenia and Europe, available immediately.
 
