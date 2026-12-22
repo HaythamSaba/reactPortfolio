@@ -16,7 +16,7 @@ export default function Projects() {
       <SectionHeader
         title="My"
         secondEmphasisTitle="Projects"
-        description="Here are some of the projects I have worked on. Each one is a unique opportunity to learn and grow."
+        description="A few things I've built, and why I built them the way I did."
       />
 
       {/* Featured projects lead the grid -- strongest work first, since a

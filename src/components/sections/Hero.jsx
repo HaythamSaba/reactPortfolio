@@ -179,8 +179,8 @@ function Hero() {
               ease: "easeOut",
             }}
           >
-            Building beautiful, responsive web experiences with React and modern
-            frontend technologies.
+            I build polished, accessible interfaces, and think about the product
+            behind every one.
           </motion.p>
 
           {/* Buttons — land after the description finishes, not before it */}
