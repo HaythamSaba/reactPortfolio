@@ -35,7 +35,7 @@ const VARIANT_MOTION_PROPS = {
 const Button = React.forwardRef(
   ({ text, href, download, variant = "solid", className, ...props }, ref) => {
     const combinedClasses =
-      `px-6 py-3 rounded-full shadow-lg cursor-pointer font-semibold focus-ring ${VARIANT_CLASSES[variant]} ${className || ""}`.trim();
+      `px-6 py-3 rounded-full shadow-lg cursor-pointer font-semibold focus-ring text-sm sm:text-base ${VARIANT_CLASSES[variant]} ${className || ""}`.trim();
     const motionProps = VARIANT_MOTION_PROPS[variant];
 
     if (href) {
