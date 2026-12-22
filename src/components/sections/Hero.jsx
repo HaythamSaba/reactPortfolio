@@ -179,7 +179,7 @@ function Hero() {
               ease: "easeOut",
             }}
           >
-            I build polished, accessible interfaces, and think about the product
+            I build polished, accessible and responsive interfaces, and think about the product
             behind every one.
           </motion.p>
 
