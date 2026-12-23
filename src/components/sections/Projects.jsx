@@ -19,9 +19,7 @@ export default function Projects() {
         description="A few things I've built, and why I built them the way I did."
       />
 
-      {/* Featured projects lead the grid -- strongest work first, since a
-          recruiter scanning for 30-60 seconds sees these before anything
-          else. */}
+      {/* Featured projects lead the grid -- strongest work first*/}
       <motion.div
         className="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-0 w-full"
         variants={cardParentVariants}
