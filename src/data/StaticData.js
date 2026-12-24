@@ -125,7 +125,7 @@ export const projects = [
   {
     title: "HabitFlow",
     description:
-      "A comprehensive habit tracking application with streaks, analytics, and user authentication.",
+      "My first full-stack app, built from scratch. One check-in earns XP that feeds levels, streaks and auto-unlocking achievements, so I designed the data flow around how a single action ripples through the whole app. Lighthouse: 95+ performance, 100 accessibility.",
     devStack: [
       "React 19",
       "TypeScript",
@@ -147,7 +147,7 @@ export const projects = [
   {
     title: "Vermera E-commerce",
     description:
-      "A Luxury e-commerce platform built with React, JavaScript, TailwindCSS, Framer Motion, for seamless shopping experiences.",
+      "A quiet-luxury storefront with its own brand identity, built to look and feel like a real shop. Added a mock-data fallback so it keeps working when the product API fails, and standardized on Framer Motion after GSAP conflicts.",
     devStack: ["React", "JavaScript", "TailwindCSS", "Framer Motion"],
     image: "/project-1.webp",
     link: "https://vermera.vercel.app/",
@@ -159,7 +159,7 @@ export const projects = [
   {
     title: "Kova Studio",
     description:
-      "Scroll-driven portfolio site built with Next.js 16, GSAP ScrollTrigger, Framer Motion, and Lenis smooth scroll",
+      "A concept studio site built to feel like a story, not a list of links. All projects live in one central data source so every case study has the same shape, with server and client components split deliberately in Next.js.",
     devStack: [
       "Next.js",
       "TypeScript",
@@ -177,7 +177,8 @@ export const projects = [
   },
   {
     title: "Lights Up",
-    description: "E-commerce website that allows users to buy luxury lights.",
+    description:
+      "A Next.js lighting store with Google sign-in through Supabase OAuth, so your name and photo appear in the app, plus a cart and proper loading, error and not-found pages.",
     devStack: ["Next.js", "React", "TailwindCSS", "Supabase"],
     image: "/project-5.webp",
     link: "https://lights-up-haythamsabas-projects.vercel.app/",
@@ -189,7 +190,7 @@ export const projects = [
   {
     title: "Secret Santa Generator",
     description:
-      "A festive web application for organizing Secret Santa gift exchanges with a random pairing algorithm.",
+      "A pass-the-phone Secret Santa, with no accounts, just names. Each player confirms who they are before seeing their match, and the pairing algorithm guarantees everyone gives and receives exactly one gift, and nobody draws themselves.",
     devStack: ["React", "Context API", "TailwindCSS"],
     image: "/project-4.webp",
     link: "https://secret-santa-hs.vercel.app/",
