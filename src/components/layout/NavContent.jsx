@@ -31,7 +31,9 @@ function NavContent({ scrolled, nav, onToggleNav, onNavigate }) {
         <HomeIcon className="w-8 h-8 text-darkBackground" />
       </button>
 
-      <ul className="hidden lg:flex items-center gap-6 text-lg font-semibold border border-background rounded-full px-[2px] py-[2px]">
+      <ul
+        className={`hidden lg:flex items-center gap-0 text-lg font-semibold border border-background/70 rounded-full px-[2px] py-[2px] ${!scrolled ? "shadow-2xl shadow-white/30 backdrop-blur-sm" : ""}`}
+      >
         {NavItems.map((item) => (
           <li key={item.name}>
             <motion.button
