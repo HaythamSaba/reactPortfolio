@@ -15,13 +15,13 @@ function ProjectCard({ project, featured = false, className = "" }) {
     <motion.div
       key={project.title}
       variants={cardVariants}
-      className={`group rounded-3xl overflow-hidden relative z-0 shadow-2xl shadow-white/30 ${className}`}
+      className={`group flex flex-col h-full rounded-3xl overflow-hidden relative z-0 shadow-2xl shadow-white/30 ${className}`}
     >
       {/* Image */}
       <div className="overflow-hidden">
         <img
           src={project.image}
-          alt={project.title}
+          alt={`Screenshot of ${project.title}`}
           width={900}
           height={563}
           loading="lazy"
@@ -34,69 +34,65 @@ function ProjectCard({ project, featured = false, className = "" }) {
 
       {/* Card Body */}
       <div
-        className={`flex flex-col p-4 gap-2 bg-darkBackground rounded-b-lg justify-between ${
-          featured ? "min-h-[280px] md:p-6" : "min-h-[280px]"
-        }`}
+        className={`flex flex-col flex-1 gap-3 bg-darkBackground p-4 ${featured ? "md:p-6" : ""}`}
       >
-        <div className="flex justify-between items-center">
+        <div className="flex items-start justify-between gap-3">
           <h3
             className={`text-background ${featured ? "text-2xl font-bold" : ""}`}
           >
             {project.title}
           </h3>
-          {project.progress && (
-            <div className="flex justify-between items-center">
-              <span className="bg-primary-400 text-background px-2 py-1 rounded-full font-semibold text-sm">
+          <div className="flex shrink-0 gap-2">
+            {project.progress && (
+              <span className="rounded-full bg-primary-400 px-2 py-1 text-sm font-semibold text-darkBackground">
                 In Progress
               </span>
-            </div>
-          )}
+            )}
+          </div>
         </div>
         <p
-          className={`tracking-wide text-background mb-2 ${featured ? "text-base md:text-lg" : "text-md"}`}
+          className={`tracking-wide text-background ${featured ? "text-base md:text-lg" : "text-md"}`}
         >
           {project.description}
         </p>
+        <div className="mt-auto flex flex-col gap-4 pt-2">
+          <div className="flex flex-wrap gap-2">
+            {project.devStack.map((stack) => (
+              <span
+                key={stack}
+                className="px-2 py-1 text-sm font-semibold rounded-full text-darkBackground odd:bg-primary-400 even:bg-secondary-400"
+              >
+                {stack}
+              </span>
+            ))}
+          </div>
 
-        <div className="flex gap-2 flex-wrap">
-          {project.devStack.map((stack) => (
-            <span
-              key={stack}
-              className="px-2 py-1 text-sm font-semibold rounded-full text-darkBackground odd:bg-primary-400 even:bg-secondary-400"
+          {/* Links */}
+          <div className="flex justify-between items-center">
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View live site for ${project.title}`}
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-background px-4 py-2 text-sm font-semibold text-darkBackground transition-colors hover:bg-primary-400"
             >
-              {stack}
+              <GoLinkIcon className="w-5 h-5" /> Live site
+            </a>
+
+            <span className="bg-darkBackground text-background px-2 py-1 rounded-full font-semibold text-sm">
+              {project.type}
             </span>
-          ))}
-        </div>
 
-        {/* Links */}
-        <div className="flex justify-between items-center mt-4">
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View live site for ${project.title}`}
-            className="hover:text-primary-400 transition-colors"
-          >
-            <GoLinkIcon className="w-5 h-5 text-background" />
-          </a>
-
-          <span className="bg-darkBackground text-background px-2 py-1 rounded-full font-semibold text-sm">
-            {project.type}
-          </span>
-
-          <a
-            href={`https://github.com/HaythamSaba/${project.git}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View source code for ${project.title} on GitHub`}
-            className="hover:text-primary-400 transition-colors"
-          >
-            <FaGithubIcon
-              size={24}
-              className="text-background hover:text-primary-400 transition-colors"
-            />
-          </a>
+            <a
+              href={`https://github.com/HaythamSaba/${project.git}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View source code for ${project.title} on GitHub`}
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-background px-4 py-2 text-sm font-semibold text-darkBackground transition-colors hover:bg-primary-400"
+            >
+              <FaGithubIcon className="w-5 h-5" /> Code
+            </a>
+          </div>
         </div>
       </div>
     </motion.div>
