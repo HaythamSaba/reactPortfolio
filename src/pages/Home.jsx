@@ -3,6 +3,7 @@ import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
 import Certificates from "../components/sections/Certificates";
 import Projects from "../components/sections/Projects";
+import Interlude from "../components/sections/Interlude";
 import Skills from "../components/sections/Skills";
 import Contact from "../components/sections/Contact/Contact";
 import Footer from "../components/sections/Footer";
@@ -34,6 +35,9 @@ function Home() {
         <section id="projects">
           <Projects />
         </section>
+
+        {/* Interlude Section */}
+        <Interlude />
 
         {/* Skills / Tech Section */}
         <section id="tech">
