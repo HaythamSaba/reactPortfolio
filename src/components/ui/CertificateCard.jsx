@@ -5,7 +5,7 @@ function CertificateCard({ certificate, onOpen }) {
   return (
     <motion.div
       variants={itemVariants}
-      className="group rounded-3xl overflow-hidden relative z-0 border border-primary-400/15 shadow-2xl shadow-white/30"
+      className="group flex flex-col h-full rounded-3xl overflow-hidden relative z-0 shadow-2xl shadow-white/30"
     >
       {/* Image preview — stays on a light surface since certificates are document scans */}
       <div className="relative w-full h-64 flex items-center justify-center bg-slate-100 overflow-hidden">
@@ -20,7 +20,7 @@ function CertificateCard({ certificate, onOpen }) {
         />
       </div>
 
-      <div className="p-2 flex flex-col justify-between bg-darkBackground rounded-b-lg">
+      <div className="flex flex-col flex-1 gap-3 p-2 bg-darkBackground">
         <div className="p-2 mb-2">
           <h3 className="text-lg font-semibold text-background mb-2">
             {certificate.name}
@@ -29,13 +29,15 @@ function CertificateCard({ certificate, onOpen }) {
             {certificate.description}
           </p>
         </div>
-        <button
-          className="bg-primary-500 hover:bg-primary-600 font-semibold text-textColor py-2 px-4 rounded-full transition-colors focus-ring"
-          onClick={onOpen}
-          aria-label={`View ${certificate.name}`}
-        >
-          View Certificate
-        </button>
+        <div className="mt-auto flex flex-col gap-4 pt-2">
+          <button
+            className="bg-primary-500 hover:bg-primary-600 font-semibold text-textColor py-2 px-4 rounded-full transition-colors focus-ring"
+            onClick={onOpen}
+            aria-label={`View ${certificate.name}`}
+          >
+            View Certificate
+          </button>
+        </div>
       </div>
     </motion.div>
   );
