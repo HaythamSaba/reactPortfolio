@@ -33,7 +33,7 @@ function HireMeCard() {
           </motion.span>
         </div>
 
-        <div className="flex flex-col p-4 gap-2 rounded-b-lg min-h-[280px] text-center items-center">
+        <div className="flex flex-col p-4 gap-2 min-h-[280px] text-center items-center">
           <div className="flex flex-col gap-2 items-center">
             <h3 className="text-primary-400 font-cormorant text-4xl">
               {TITLE}
