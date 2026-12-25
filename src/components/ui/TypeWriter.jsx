@@ -23,10 +23,7 @@ function TypeWriter({ text, startDelay = 1.8, instant = false }) {
   }, [text, startDelay, instant]);
 
   useEffect(() => {
-    if (done) {
-      setShowCursor(false);
-      return;
-    }
+    if (done) return;
     const blink = setInterval(() => setShowCursor((v) => !v), 530);
     return () => clearInterval(blink);
   }, [done]);
@@ -38,7 +35,7 @@ function TypeWriter({ text, startDelay = 1.8, instant = false }) {
         className="inline-block w-[3px] h-[0.85em] ml-1 align-middle rounded-sm"
         style={{
           backgroundColor: "#f7dc6f",
-          opacity: showCursor ? 1 : 0,
+          opacity: !done && showCursor ? 1 : 0,
           transition: "opacity 0.1s",
         }}
       />

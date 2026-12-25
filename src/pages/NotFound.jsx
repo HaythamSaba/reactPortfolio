@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { useLenis } from "@studio-freight/react-lenis";
 import { itemVariants } from "../data/Animation";
 import Button from "../components/ui/Button";
 // ✅ Variants outside component
@@ -76,7 +75,7 @@ export default function NotFound() {
           className="text-slate-400 max-w-md text-sm md:text-base leading-relaxed"
           variants={itemVariants}
         >
-          Looks like this page wandered off. Let's get you back to somewhere
+          Looks like this page wandered off. Let&apos;s get you back to somewhere
           that actually exists.
         </motion.p>
 

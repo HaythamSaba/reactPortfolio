@@ -1,56 +1,53 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
+function generateStars() {
+  const numStars = Math.floor(
+    (window.innerWidth * window.innerHeight) / 10000
+  );
+
+  const newStars = [];
+  for (let i = 0; i < numStars; i++) {
+    newStars.push({
+      id: i,
+      size: Math.random() * 3 + 1,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      opacity: Math.random() * 0.5 + 0.5,
+      animationDuration: Math.random() * 4 + 2,
+    });
+  }
+
+  return newStars;
+}
+
+function generateMeteors() {
+  const numberOfMeteors = 4;
+  const newMeteors = [];
+
+  for (let i = 0; i < numberOfMeteors; i++) {
+    newMeteors.push({
+      id: i,
+      size: Math.random() * 2 + 1,
+      x: Math.random() * 100,
+      y: Math.random() * 20, // keep meteors higher in the sky
+      delay: Math.random() * 10, // random delay before start
+      duration: Math.random() * 2 + 3, // 3-5 seconds duration
+    });
+  }
+
+  return newMeteors;
+}
+
 function StarsBackground() {
   const reducedMotion = useReducedMotion();
-  const [stars, setStars] = useState([]);
-  const [meteors, setMeteors] = useState([]);
-
-  const generateStars = () => {
-    const numStars = Math.floor(
-      (window.innerWidth * window.innerHeight) / 10000
-    );
-
-    const newStars = [];
-    for (let i = 0; i < numStars; i++) {
-      newStars.push({
-        id: i,
-        size: Math.random() * 3 + 1,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        opacity: Math.random() * 0.5 + 0.5,
-        animationDuration: Math.random() * 4 + 2,
-      });
-    }
-
-    setStars(newStars);
-  };
-
-  const generateMeteors = () => {
-    const numberOfMeteors = 4;
-    const newMeteors = [];
-
-    for (let i = 0; i < numberOfMeteors; i++) {
-      newMeteors.push({
-        id: i,
-        size: Math.random() * 2 + 1,
-        x: Math.random() * 100,
-        y: Math.random() * 20, // keep meteors higher in the sky
-        delay: Math.random() * 10, // random delay before start
-        duration: Math.random() * 2 + 3, // 3-5 seconds duration
-      });
-    }
-
-    setMeteors(newMeteors);
-  };
+  const [stars, setStars] = useState(generateStars);
+  const [meteors, setMeteors] = useState(generateMeteors);
 
   useEffect(() => {
-    generateStars();
-    generateMeteors();
-
     const handleResize = () => {
-      generateStars();
-      generateMeteors();
+      setStars(generateStars());
+      setMeteors(generateMeteors());
     };
 
     window.addEventListener("resize", handleResize);

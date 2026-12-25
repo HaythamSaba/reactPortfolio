@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-function ProfileRing({ children }) {
+function ProfileRing() {
   const reducedMotion = useReducedMotion();
 
   return (

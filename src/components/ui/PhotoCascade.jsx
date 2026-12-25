@@ -181,7 +181,6 @@ function PhotoCascade({ photos, progress }) {
       <ul
         ref={rootRef}
         className="grid w-full max-w-[340px] grid-cols-2 list-none gap-3 p-0"
-        role="list"
       >
         {photos.map((photo, index) => (
           <li key={photo.src}>

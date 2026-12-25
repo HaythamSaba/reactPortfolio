@@ -9,7 +9,7 @@ function ContactForm() {
       <div className="md:w-1/2 w-full gap-4 flex flex-col items-center justify-center bg-primary-200/10 p-8 rounded-md">
         <h3 className="text-center text-primary-400">Message Sent!</h3>
         <p className="text-center text-slate-300">
-          Thanks for reaching out — I'll reply as soon as possible.
+          Thanks for reaching out — I&apos;ll reply as soon as possible.
         </p>
       </div>
     );
@@ -22,7 +22,7 @@ function ContactForm() {
     >
       <input type="text" name="_gotcha" style={{ display: "none" }} />
 
-      <h3 className="font-cormorant text-3xl text-center mb-2">Let's get in touch</h3>
+      <h3 className="font-cormorant text-3xl text-center mb-2">Let&apos;s get in touch</h3>
 
       <div className="flex flex-col gap-4">
         {/* Name */}
