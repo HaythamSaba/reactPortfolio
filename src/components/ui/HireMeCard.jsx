@@ -3,6 +3,10 @@ import { useLenis } from "@studio-freight/react-lenis";
 import Button from "./Button";
 import { itemVariants } from "../../data/Animation";
 
+const TITLE = "Your Idea Here?";
+const DESCRIPTION =
+  "This slot's suspiciously empty. Coincidence? No — it's reserved for whatever you're about to dream up. Bring the idea, I'll bring the code (and probably too much coffee).";
+
 function HireMeCard() {
   const lenis = useLenis();
 
@@ -13,7 +17,7 @@ function HireMeCard() {
   return (
     <motion.div
       variants={itemVariants}
-      className="group bg-darkBackground/10 backdrop-blur-sm rounded-3xl overflow-hidden relative z-0 shadow-2xl shadow-white/30 lg:col-span-3"
+      className="group bg-darkBackground backdrop-blur-sm rounded-3xl overflow-hidden relative z-0 shadow-2xl shadow-white/30 lg:col-span-3"
     >
       {/* Below lg: same card shape as every other project card in the
           grid. At lg+ it spans the full row (see Projects.jsx), so it
@@ -32,12 +36,10 @@ function HireMeCard() {
         <div className="flex flex-col p-4 gap-2 rounded-b-lg min-h-[280px] text-center items-center">
           <div className="flex flex-col gap-2 items-center">
             <h3 className="text-primary-400 font-cormorant text-4xl">
-              Your Idea Here?
+              {TITLE}
             </h3>
             <p className="text-md tracking-wide text-slate-200 mb-2">
-              This slot's suspiciously empty. Coincidence? No — it's reserved
-              for whatever you're about to dream up. Bring the idea, I'll
-              bring the code (and probably too much coffee).
+              {DESCRIPTION}
             </p>
           </div>
 
@@ -45,6 +47,7 @@ function HireMeCard() {
             variant="solid"
             text="Contact Me"
             onClick={() => handleScroll("#contact")}
+            className="w-full"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -67,12 +70,10 @@ function HireMeCard() {
           </motion.span>
           <div className="flex flex-col gap-1">
             <h3 className="text-primary-400 font-cormorant text-4xl">
-              Your Idea Here?
+              {TITLE}
             </h3>
             <p className="text-md tracking-wide text-slate-200 max-w-xl">
-              This slot's suspiciously empty. Coincidence? No — it's reserved
-              for whatever you're about to dream up. Bring the idea, I'll
-              bring the code (and probably too much coffee).
+              {DESCRIPTION}
             </p>
           </div>
         </div>
