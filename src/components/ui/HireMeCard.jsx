@@ -1,15 +1,7 @@
 import { motion } from "framer-motion";
 import { useLenis } from "@studio-freight/react-lenis";
 import Button from "./Button";
-
-const cardVariants = {
-  initial: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
+import { itemVariants } from "../../data/Animation";
 
 function HireMeCard() {
   const lenis = useLenis();
@@ -20,7 +12,7 @@ function HireMeCard() {
   };
   return (
     <motion.div
-      variants={cardVariants}
+      variants={itemVariants}
       className="group bg-darkBackground/10 backdrop-blur-sm rounded-3xl overflow-hidden relative z-0 shadow-2xl shadow-white/30 lg:col-span-3"
     >
       {/* Below lg: same card shape as every other project card in the

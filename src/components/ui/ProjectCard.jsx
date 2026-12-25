@@ -1,20 +1,12 @@
 import { motion } from "framer-motion";
 import { FaGithubIcon, GoLinkIcon } from "../icons/TechIcons";
-
-const cardVariants = {
-  initial: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
+import { itemVariants } from "../../data/Animation";
 
 function ProjectCard({ project, featured = false, className = "" }) {
   return (
     <motion.div
       key={project.title}
-      variants={cardVariants}
+      variants={itemVariants}
       className={`group flex flex-col h-full rounded-3xl overflow-hidden relative z-0 shadow-2xl shadow-white/30 ${className}`}
     >
       {/* Image */}
