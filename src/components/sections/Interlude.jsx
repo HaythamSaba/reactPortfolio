@@ -11,10 +11,10 @@ function Interlude() {
   return (
     <section
       aria-label="Design philosophy"
-      className="py-section relative z-30"
+      className="py-section relative"
     >
       <motion.div
-        className="py-8 flex flex-col items-center gap-4 px-6 text-center w-full bg-primary-400"
+        className="py-8 flex flex-col items-center gap-4 px-6 text-center w-full bg-primary-500"
         variants={itemVariants}
         initial={reducedMotion ? "visible" : "initial"}
         whileInView="visible"
