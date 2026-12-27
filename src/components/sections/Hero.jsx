@@ -15,7 +15,6 @@ import FloatingIcon from "../ui/FloatingIcon";
 import SplitText from "../ui/SplitText";
 import TypeWriter from "../ui/TypeWriter";
 import ProfileRing from "../ui/ProfileRing";
-import GridLines from "../ui/GridLines";
 import ShimmerLine from "../ui/ShimmerLine";
 import Button from "../ui/Button";
 
@@ -77,10 +76,8 @@ function Hero() {
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden min-h-screen text-textColor bg-[linear-gradient(to_bottom,_#161b22,_#82e0aa_85%)] flex items-stretch justify-center template"
+      className="relative overflow-hidden min-h-screen bg-[linear-gradient(to_bottom,_#0c0c0c,_#82e0aa%)] flex items-stretch justify-center template"
     >
-      {/* Background elements */}
-      <GridLines />
 
       {/* ── 8 floating tech icons ── */}
       {TECH_ICONS.map(({ alt, ...icon }, i) => (
@@ -94,7 +91,7 @@ function Hero() {
         </ParallaxLayer>
       ))}
 
-      <div className="absolute bg-darkBackground w-[2400px] h-[1000px] rounded-[50%] left-1/2 -translate-x-1/2 bg-[radial-gradient(closest-side,#0c0c0c_80%,#82e0aa)] top-[450px] border-[1px] border-[#82e0aa]/30" />
+      <div className="absolute w-[2400px] h-[1000px] rounded-[50%] left-1/2 -translate-x-1/2 bg-[radial-gradient(closest-side,#0c0c0c_80%,#82e0ab)] top-[450px]" />
 
       <div className="container relative mx-auto z-10 flex flex-col items-stretch gap-20 md:gap-0 min-h-screen">
         <div className="h-[88px] shrink-0">
