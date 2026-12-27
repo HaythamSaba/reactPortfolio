@@ -179,7 +179,7 @@ function Header() {
               <button
                 ref={menuCloseButtonRef}
                 onClick={() => setNav(false)}
-                className="text-primary-400 p-3 hover:bg-background rounded-full bg-primary-500 hover:text-darkBackground transition-colors duration-300"
+                className="text-primary-400 p-3 hover:bg-background rounded-full bg-primary-400 hover:text-darkBackground transition-colors duration-300"
                 aria-label="Close menu"
               >
                 <MdCloseIcon className="h-8 w-8 text-darkBackground" />
@@ -190,7 +190,7 @@ function Header() {
               <motion.li variants={itemVariants} key={item.name}>
                 <button
                   onClick={() => handleScroll(item.href)}
-                  className="text-primary-500 text-xl cursor-pointer"
+                  className="text-primary-400 text-xl cursor-pointer"
                   aria-label={`Go to ${item.name} section`}
                 >
                   {item.name}

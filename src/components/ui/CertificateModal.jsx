@@ -66,7 +66,7 @@ function CertificateModal({ certificate, onClose }) {
         />
         <button
           ref={closeButtonRef}
-          className="absolute top-3 right-3 bg-primary-500 hover:bg-primary-600 text-background rounded-full py-1 px-3 text-sm transition-colors"
+          className="absolute top-3 right-3 bg-primary-400 hover:bg-primary-600 text-background rounded-full py-1 px-3 text-sm transition-colors"
           onClick={onClose}
           aria-label="Close modal"
         >

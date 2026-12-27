@@ -14,7 +14,7 @@ function Interlude() {
       className="py-section relative"
     >
       <motion.div
-        className="py-8 flex flex-col items-center gap-4 px-6 text-center w-full bg-primary-500"
+        className="py-8 flex flex-col items-center gap-4 px-6 text-center w-full bg-primary-400"
         variants={itemVariants}
         initial={reducedMotion ? "visible" : "initial"}
         whileInView="visible"

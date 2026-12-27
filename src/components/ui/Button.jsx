@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import React from "react";
 
 const VARIANT_CLASSES = {
-  solid: "bg-primary-500 text-textColor",
+  solid: "bg-primary-400 text-textColor",
   outline: "bg-transparent border border-secondary-400 text-background",
 };
 

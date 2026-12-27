@@ -31,7 +31,7 @@ function CertificateCard({ certificate, onOpen }) {
         </div>
         <div className="mt-auto flex flex-col gap-4 pt-2">
           <button
-            className="bg-primary-500 hover:bg-primary-600 font-semibold text-textColor py-2 px-4 rounded-full transition-colors focus-ring"
+            className="bg-primary-400 hover:bg-primary-500 font-semibold text-textColor py-2 px-4 rounded-full transition-colors focus-ring"
             onClick={onOpen}
             aria-label={`View ${certificate.name}`}
           >

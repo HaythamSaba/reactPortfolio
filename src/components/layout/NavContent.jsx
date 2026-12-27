@@ -25,7 +25,7 @@ function NavContent({ scrolled, nav, onToggleNav, onNavigate }) {
       {/* Home Icon */}
       <button
         onClick={() => onNavigate("#home")}
-        className={`text-primary-400 p-3 hover:bg-background rounded-full bg-primary-500 hover:text-darkBackground transition-colors duration-300${scrolled ? "" : " z-30"}`}
+        className={`text-primary-400 p-3 hover:bg-background rounded-full bg-primary-400 hover:text-darkBackground transition-colors duration-300${scrolled ? "" : " z-30"}`}
         aria-label="Go to home section"
       >
         <HomeIcon className="w-8 h-8 text-darkBackground" />
@@ -38,7 +38,7 @@ function NavContent({ scrolled, nav, onToggleNav, onNavigate }) {
           <li key={item.name}>
             <motion.button
               onClick={() => onNavigate(item.href)}
-              className="text-primary-500 px-4 py-2 rounded-full whitespace-nowrap"
+              className="text-primary-400 px-4 py-2 rounded-full whitespace-nowrap"
               whileHover={{
                 backgroundColor: "#161b22",
                 transition: { duration: 0.4, ease: "easeInOut" },
