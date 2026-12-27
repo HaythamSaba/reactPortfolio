@@ -91,7 +91,7 @@ function Hero() {
         </ParallaxLayer>
       ))}
 
-      <div className="absolute w-[2400px] h-[1000px] rounded-[50%] left-1/2 -translate-x-1/2 bg-[radial-gradient(closest-side,#0c0c0c_80%,#82e0ab)] top-[450px]" />
+      <div className="absolute w-[2400px] h-[1000px] rounded-[50%] left-1/2 -translate-x-1/2 bg-[radial-gradient(closest-side,#0c0c0c_80%,#82e0ab)] top-[490px]" />
 
       <div className="container relative mx-auto z-10 flex flex-col items-stretch gap-20 md:gap-0 min-h-screen">
         <div className="h-[88px] shrink-0">
