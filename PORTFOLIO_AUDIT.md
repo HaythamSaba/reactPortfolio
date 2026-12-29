@@ -2,6 +2,46 @@
 
 **Read-only audit.** No source files were changed to produce this document. Verified against the working tree at commit `11748b4` (clean, `master`), by reading every file in `src/`, running `npm run build`, running the dev server, and auditing it live with Lighthouse + manual breakpoint screenshots (375 / 768 / 1280 / 1920). File:line references point to real lines. Findings below are left as originally written (including file:line references, which may have shifted slightly since); fixed items are marked **✅ Fixed** inline rather than rewritten, so this stays a record of what was wrong, not just what's left.
 
+---
+
+## Progress Since Audit
+
+The sections below (everything from "Status after Round 2" onward) are the **original audit, left untouched as a historical record**. This section is new: it covers work done *after* the audit's last edit (commit `64308ce`), verified against `git log 64308ce..HEAD` (26 commits, all on `master`, not pushed).
+
+**Content**
+- **Hero description rewrite** — sharpened to the "I build fast, accessible..." direction the audit proposed in §13 (`5acbc62`, `276fe32`).
+- **All project descriptions rewritten around decisions**, not just tech-stack lists — directly addresses the §6 content finding (`33247fd`, with a comment/copy cleanup pass in `c8362ea`).
+- **New "Projects" section intro line** added alongside the hero rewrite (`276fe32`).
+
+**Projects & Certificates UI**
+- **Equal-height project cards** with a bottom-aligned stack and labeled "Live site" / "Code" links, replacing the old unlabeled icon row (`e8d16f6`).
+- **Equal-height certificate cards** with a bottom-aligned "View Certificate" button; this same commit also removed the `rounded-b-lg` inner-radius inconsistency flagged in §5 (`e0e108d`). The same fix was applied to `HireMeCard.jsx` separately (`77d104a`).
+
+**Cleanup round**
+- **`NavContent.jsx` extracted** from `Header.jsx`'s duplicated scrolled/unscrolled nav markup — the exact duplication called out in §12 (`06d2633`), plus a follow-up spacing/shadow polish pass (`0f9e162`).
+- **ESLint flat config added** (`react-hooks` + `jsx-a11y` plugins) — the gap called out in §12 — and every flagged issue across components fixed (`5ef50c9`, `7aec501`).
+- **`HireMeCard`'s title/description extracted to named constants** (`ebd1684`).
+- **Shared `itemVariants` deduped** — components that were re-declaring the same fade-in variant now import it from `data/Animation.js`, the exact §5 finding (`06f977a`).
+- Unused `<body>` classes removed (`2ee5665`); unused `GridLines.jsx` component deleted entirely (`6341c51`).
+- `bg-primary-500`/`text-primary-500` usages consolidated to the `400` shade for consistency across `Header`, `NavContent`, `ScrollUpButton`, `Button`, `CertificateCard`, `CertificateModal`, `Interlude` (`691bd5a`).
+
+**New section & visual direction**
+- **Interlude pull-quote band added** between Projects and Skills ("Good interfaces aren't decorated. They're decided.") — this is the §13 "light interlude panel" design direction, implemented (`f9f2ba6`). It was then redesigned from the original cream-background treatment to a `primary-400` green band with a shorter quote-only layout (`8e615d1`), with a follow-up fix for a z-index/layering conflict against the header (`f61aae8`).
+- **Footer wordmark refresh** — a responsive decorative wordmark plus refreshed footer copy (`445bd61`).
+- **Hero switched to a dark starry background** for stronger contrast behind the hero text (`7c79cdb`), with accompanying positioning tweaks to the green curve (`6239a36`) and header padding (`4e3b52e`).
+
+*(Also: `8c8d3b5` merges the Phase 2 branch into `master`; `7a02612` is a one-character `llms.txt` typo fix.)*
+
+## Remaining
+
+- **HabitFlow case study** (§13's "Project case studies" direction) — next priority.
+- **Kova Studio case study** — same direction, second project.
+- **Testimonial from Siciliamia** (§13) — optional, depends on availability.
+- **Low priority, not yet addressed**: `StarsBackground.jsx` resize-event debounce (§8 Polish), `@studio-freight/lenis` → `lenis` package rename (§8 Polish), SVG favicon/web-app manifest (§11).
+- **Decided against**: dropping `react-router-dom` (§9/§12 flagged it as one dependency for a single 404 route, but it stays — not worth the churn for the KB saved); a separate "How I work" section (§13) — superseded by the Interlude band and the planned case studies, which cover the same ground without adding a new section.
+
+---
+
 ## Status after Round 2
 
 **Everything from Phase 1 and Phase 2 is done**, including the two items that were left open for a decision — 22 commits across two rounds, committed to `master` but not pushed (per instruction). Lighthouse on the production preview (`npm run build && npm run preview`), confirmed after every round of changes: **Accessibility 100, SEO 100, Best Practices 96** (the one point under 100 is `/_vercel/insights/script.js` 404ing, which only happens on `localhost` — Vercel Analytics has no endpoint to answer that locally; it resolves on the real deployment), **Agentic Browsing 100** (was 67, fixed by adding `llms.txt`).
