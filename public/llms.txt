@@ -10,6 +10,7 @@
 
 ## Projects
 - [HabitFlow](https://habitflow-hs.vercel.app/): full-stack gamified habit tracker
+  - [Case study](https://haytham-saba.vercel.app/projects/habitflow)
 - [Kova Studio](https://kova-studio-hs.vercel.app/): boutique digital studio site built with Next.js
 - [Vermera](https://vermera.vercel.app/): React e-commerce project with a quiet-luxury design direction
 
