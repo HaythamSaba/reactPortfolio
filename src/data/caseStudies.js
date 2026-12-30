@@ -48,7 +48,7 @@ export const caseStudies = {
       intro:
         "Everything in HabitFlow starts with one action: checking in a habit. Each check-in earns XP, and XP adds up to levels. Checking in on consecutive days builds a streak. Achievements unlock on their own for milestones like creating a first habit or checking in every habit before midday.",
       outro:
-        "One check-in starts three updates, and the dashboard shows the result of all of them. On the site, this diagram sits next to a screenshot of the achievements screen.",
+        "One check-in starts three updates, and the dashboard shows the result of all of them.",
     },
     keyDecisions: [
       {
