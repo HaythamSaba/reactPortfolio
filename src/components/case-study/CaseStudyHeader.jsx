@@ -57,11 +57,11 @@ function CaseStudyHeader({ title, summary, meta, screenshot, onOpenScreenshot })
         <MetaItem label="Role">{meta.role}</MetaItem>
         <MetaItem label="Timeline">{meta.timeline}</MetaItem>
         <MetaItem label="Stack">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {meta.stack.map((tech) => (
               <span
                 key={tech}
-                className="px-2 py-0.5 text-xs font-semibold rounded-full text-darkBackground odd:bg-primary-400 even:bg-secondary-400"
+                className="px-2 py-1 text-sm font-semibold rounded-full text-darkBackground odd:bg-primary-400 even:bg-secondary-400"
               >
                 {tech}
               </span>
