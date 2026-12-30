@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useLenis } from "@studio-freight/react-lenis";
+import { useSectionNav } from "../../hooks/useSectionNav";
 import {
   FaEnvelopeIcon,
   InstagramIcon,
@@ -25,10 +25,8 @@ const containerVariants = {
 const socialLinkClass = "transition-colors duration-300";
 
 export default function Footer() {
-  const lenis = useLenis();
-  const handleScroll = (href) => {
-    if (lenis) lenis.scrollTo(href, { duration: 1.2 });
-  };
+  const navigateToSection = useSectionNav();
+  const handleScroll = (href) => navigateToSection(href);
 
   return (
     <footer className="relative overflow-hidden pb-[9vw]">

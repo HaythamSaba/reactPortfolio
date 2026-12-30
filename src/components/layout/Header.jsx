@@ -8,6 +8,7 @@ import {
 import { useLenis } from "@studio-freight/react-lenis";
 import { MdCloseIcon } from "../icons/TechIcons";
 import { itemVariants } from "../../data/Animation";
+import { useSectionNav } from "../../hooks/useSectionNav";
 import NavContent, { NavItems } from "./NavContent";
 
 const menuVariants = {
@@ -22,15 +23,13 @@ const menuVariants = {
 function Header() {
   const [nav, setNav] = useState(false);
   const lenis = useLenis();
+  const navigateToSection = useSectionNav();
   const menuRef = useRef(null);
   const menuCloseButtonRef = useRef(null);
   const menuTriggerRef = useRef(null);
 
   const handleScroll = (href) => {
-    if (lenis) {
-      lenis.start();
-      lenis.scrollTo(href, { offset: -120, duration: 1.2 });
-    }
+    navigateToSection(href);
     setNav(false);
   };
 

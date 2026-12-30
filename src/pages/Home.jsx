@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useLenis } from "@studio-freight/react-lenis";
 import StarsBackground from "../components/layout/StarsBackground";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
@@ -10,6 +13,22 @@ import Footer from "../components/sections/Footer";
 import ScrollUpButton from "../components/layout/ScrollUpButton";
 
 function Home() {
+  const { hash } = useLocation();
+  const lenis = useLenis();
+
+  // Arriving from another route via a link like "/#projects" (Header,
+  // Footer, or a case study page): the hash is already in the URL, but
+  // there's nothing to scroll to until this page's sections have mounted.
+  useEffect(() => {
+    if (!hash || !lenis) return;
+
+    const timeoutId = setTimeout(() => {
+      lenis.scrollTo(hash, { offset: -120, duration: 1.2 });
+    }, 100);
+
+    return () => clearTimeout(timeoutId);
+  }, [hash, lenis]);
+
   return (
     <div className="min-h-screen bg-darkBackground text-background">
       <a
