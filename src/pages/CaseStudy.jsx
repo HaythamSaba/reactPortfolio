@@ -80,18 +80,16 @@ function CaseStudy() {
         <CaseStudyBlock>
           <CaseStudyHeading>The core loop</CaseStudyHeading>
           <p className={proseClass}>{caseStudy.coreLoop.intro}</p>
-          <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-center">
-            <CoreLoopDiagram />
-            <img
-              src={screenshots.achievements.src}
-              alt={screenshots.achievements.alt}
-              width={960}
-              height={455}
-              loading="lazy"
-              decoding="async"
-              className="w-full rounded-2xl border border-primary-400/20 shadow-xl shadow-white/10"
-            />
-          </div>
+          <CoreLoopDiagram />
+          <img
+            src={screenshots.achievements.src}
+            alt={screenshots.achievements.alt}
+            width={1200}
+            height={568}
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-2xl border border-primary-400/20 shadow-xl shadow-white/10"
+          />
           <p className={proseClass}>{caseStudy.coreLoop.outro}</p>
         </CaseStudyBlock>
 

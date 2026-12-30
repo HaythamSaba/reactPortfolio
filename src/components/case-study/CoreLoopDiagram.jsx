@@ -29,6 +29,30 @@ const EDGES = [
   "M606,270 C640,270 640,160 646,160", // unlock -> refresh
 ];
 
+// Same boxes and edges as NODES/EDGES above, laid out as a single column
+// (stacked top to bottom) for narrow screens instead of a horizontally
+// scrolling flowchart.
+const NODES_VERTICAL = {
+  start: { x: 30, y: 10, w: 260, h: 50, lines: ["Check in a habit"], accent: true },
+  xpAdded: { x: 30, y: 100, w: 260, h: 50, lines: ["XP added"] },
+  levelUp: { x: 30, y: 190, w: 260, h: 50, lines: ["Level may rise"] },
+  streak: { x: 30, y: 280, w: 260, h: 50, lines: ["Streak updated"] },
+  achievementCheck: { x: 30, y: 370, w: 260, h: 50, lines: ["Achievement check"] },
+  unlock: { x: 30, y: 460, w: 260, h: 50, lines: ["Unlocks if earned"] },
+  refresh: { x: 30, y: 550, w: 260, h: 50, lines: ["Dashboard and", "stats refresh"] },
+};
+
+const EDGES_VERTICAL = [
+  "M160,60 L160,100", // start -> xpAdded
+  "M290,35 C330,35 330,305 290,305", // start -> streak
+  "M290,35 C330,35 330,395 290,395", // start -> achievementCheck
+  "M160,150 L160,190", // xpAdded -> levelUp
+  "M160,420 L160,460", // achievementCheck -> unlock
+  "M290,215 C330,215 330,575 290,575", // levelUp -> refresh
+  "M290,305 C330,305 330,575 290,575", // streak -> refresh
+  "M160,510 L160,550", // unlock -> refresh
+];
+
 function DiagramNode({ x, y, w, h, lines, accent }) {
   const centerX = x + w / 2;
   const centerY = y + h / 2;
@@ -66,46 +90,81 @@ function DiagramNode({ x, y, w, h, lines, accent }) {
   );
 }
 
+const ARIA_LABEL =
+  "HabitFlow core loop: checking in a habit adds XP, which may raise the level; updates the streak; and runs an achievement check, which may unlock an achievement. All three updates refresh the dashboard and stats.";
+
+function ArrowMarker({ id }) {
+  return (
+    <defs>
+      <marker
+        id={id}
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 z" className="fill-slate-400" />
+      </marker>
+    </defs>
+  );
+}
+
+function DiagramSvg({ markerId, nodes, edges, viewBox, className }) {
+  return (
+    <svg
+      role="img"
+      aria-label={ARIA_LABEL}
+      viewBox={viewBox}
+      className={className}
+    >
+      <title>HabitFlow core loop: one check-in, three updates</title>
+      <ArrowMarker id={markerId} />
+
+      {edges.map((d) => (
+        <path
+          key={d}
+          d={d}
+          fill="none"
+          markerEnd={`url(#${markerId})`}
+          className="stroke-slate-500"
+          strokeWidth={2}
+        />
+      ))}
+
+      {Object.entries(nodes).map(([key, node]) => (
+        <DiagramNode key={key} {...node} />
+      ))}
+    </svg>
+  );
+}
+
 function CoreLoopDiagram() {
   return (
-    <div className="w-full overflow-x-auto">
-      <svg
-        role="img"
-        aria-label="HabitFlow core loop: checking in a habit adds XP, which may raise the level; updates the streak; and runs an achievement check, which may unlock an achievement. All three updates refresh the dashboard and stats."
-        viewBox="0 0 850 320"
-        className="h-auto w-full min-w-[700px] max-w-[850px] mx-auto"
-      >
-        <title>HabitFlow core loop: one check-in, three updates</title>
-        <defs>
-          <marker
-            id="core-loop-arrow"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M0,0 L10,5 L0,10 z" className="fill-slate-400" />
-          </marker>
-        </defs>
+    <>
+      {/* md+: full-width horizontal flowchart */}
+      <div className="hidden w-full md:block">
+        <DiagramSvg
+          markerId="core-loop-arrow-h"
+          nodes={NODES}
+          edges={EDGES}
+          viewBox="0 0 850 320"
+          className="h-auto w-full"
+        />
+      </div>
 
-        {EDGES.map((d) => (
-          <path
-            key={d}
-            d={d}
-            fill="none"
-            markerEnd="url(#core-loop-arrow)"
-            className="stroke-slate-500"
-            strokeWidth={2}
-          />
-        ))}
-
-        {Object.entries(NODES).map(([key, node]) => (
-          <DiagramNode key={key} {...node} />
-        ))}
-      </svg>
-    </div>
+      {/* below md: same boxes stacked top to bottom, arrows downward */}
+      <div className="w-full md:hidden">
+        <DiagramSvg
+          markerId="core-loop-arrow-v"
+          nodes={NODES_VERTICAL}
+          edges={EDGES_VERTICAL}
+          viewBox="0 0 360 620"
+          className="h-auto w-full max-w-sm mx-auto"
+        />
+      </div>
+    </>
   );
 }
 
