@@ -41,6 +41,9 @@ function CaseStudyHeader({ title, summary, meta, screenshot, onOpenScreenshot })
         variants={itemVariants}
       >
         {title}
+        <span className="ml-2 px-2 py-1 bg-yellow-400 text-yellow-900 text-lg font-bold rounded-full">
+          In progress
+        </span>
       </motion.h1>
 
       <motion.p
