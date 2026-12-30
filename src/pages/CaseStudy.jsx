@@ -100,11 +100,7 @@ function CaseStudy() {
           <KeyDecisions decisions={keyDecisions} zodNote={caseStudy.zodNote} />
         </CaseStudyBlock>
 
-        <Interlude
-          label="Pull Quote"
-          quote={caseStudy.pullQuote}
-          ariaLabel="Pull quote"
-        />
+        <Interlude label="" quote={caseStudy.pullQuote} ariaLabel="Pull quote" />
 
         <CaseStudyBlock>
           <CaseStudyHeading>Challenges and fixes</CaseStudyHeading>

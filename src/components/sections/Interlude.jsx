@@ -21,9 +21,11 @@ function Interlude({
         whileInView="visible"
         viewport={{ once: true, amount: 0.4 }}
       >
-        <span className="font-gilroy text-xs font-semibold uppercase tracking-[0.3em] text-textColor">
-          {label}
-        </span>
+        {label && (
+          <span className="font-gilroy text-xs font-semibold uppercase tracking-[0.3em] text-textColor">
+            {label}
+          </span>
+        )}
         <blockquote className="font-cormorant text-3xl italic leading-snug text-textColor md:text-5xl">
           &ldquo;{quote}&rdquo;
         </blockquote>
