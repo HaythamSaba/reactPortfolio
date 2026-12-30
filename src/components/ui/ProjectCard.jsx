@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { FaGithubIcon, GoLinkIcon } from "../icons/TechIcons";
 import { itemVariants } from "../../data/Animation";
 
@@ -58,6 +59,15 @@ function ProjectCard({ project, featured = false, className = "" }) {
               </span>
             ))}
           </div>
+
+          {project.caseStudy && (
+            <Link
+              to={project.caseStudy}
+              className="focus-ring inline-flex items-center justify-center rounded-full bg-primary-400 px-4 py-2 text-sm font-semibold text-textColor transition-colors hover:bg-primary-300"
+            >
+              Read case study
+            </Link>
+          )}
 
           {/* Links */}
           <div className="flex justify-between items-center">

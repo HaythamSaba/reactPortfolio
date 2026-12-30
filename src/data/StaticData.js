@@ -140,6 +140,7 @@ export const projects = [
     image: "/project-3.webp",
     link: "https://habitflow-hs.vercel.app/",
     git: "habitflow",
+    caseStudy: "/projects/habitflow",
     type: "Fullstack",
     featured: true,
     progress: false,
