@@ -80,7 +80,7 @@ function Header() {
     };
   }, [nav, lenis]);
 
-  // Focus trap for the mobile fullscreen menu, matching CertificateModal's
+  // Focus trap for the mobile fullscreen menu, matching ImageModal's
   // pattern: capture the trigger, move focus in, trap Tab inside while
   // open, restore focus to the trigger on close.
   useEffect(() => {

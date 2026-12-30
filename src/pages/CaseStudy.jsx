@@ -1,4 +1,6 @@
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 import StarsBackground from "../components/layout/StarsBackground";
 import Header from "../components/layout/Header";
 import ScrollUpButton from "../components/layout/ScrollUpButton";
@@ -11,9 +13,14 @@ import KeyDecisions from "../components/case-study/KeyDecisions";
 import Challenges from "../components/case-study/Challenges";
 import LighthouseTable from "../components/case-study/LighthouseTable";
 import CaseStudyFooterCta from "../components/case-study/CaseStudyFooterCta";
+import ScreenshotButton from "../components/case-study/ScreenshotButton";
 import { getCaseStudy } from "../data/caseStudies";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import NotFound from "./NotFound";
+
+// Only needed once a screenshot is actually clicked — keep it out of this
+// already-lazy page's own chunk.
+const ImageModal = lazy(() => import("../components/ui/ImageModal"));
 
 const proseClass = "max-w-[70ch] text-lg text-slate-300 leading-relaxed";
 
@@ -28,11 +35,29 @@ function CaseStudyBlock({ children }) {
 function CaseStudy() {
   const { slug } = useParams();
   const caseStudy = getCaseStudy(slug);
+  const [openScreenshot, setOpenScreenshot] = useState(null);
 
   useDocumentMeta({
     title: caseStudy?.seo.title ?? "Case study not found | Haytham Saba",
     description: caseStudy?.seo.description,
   });
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setOpenScreenshot(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (openScreenshot) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [openScreenshot]);
 
   if (!caseStudy) {
     return <NotFound />;
@@ -63,6 +88,7 @@ function CaseStudy() {
             summary={caseStudy.summary}
             meta={meta}
             screenshot={screenshots.dashboard}
+            onOpenScreenshot={setOpenScreenshot}
           />
         </div>
 
@@ -81,14 +107,11 @@ function CaseStudy() {
           <CaseStudyHeading>The core loop</CaseStudyHeading>
           <p className={proseClass}>{caseStudy.coreLoop.intro}</p>
           <CoreLoopDiagram />
-          <img
-            src={screenshots.achievements.src}
-            alt={screenshots.achievements.alt}
+          <ScreenshotButton
+            screenshot={screenshots.achievements}
+            onOpen={setOpenScreenshot}
             width={1200}
             height={568}
-            loading="lazy"
-            decoding="async"
-            className="w-full rounded-2xl border border-primary-400/20 shadow-xl shadow-white/10"
           />
           <p className={proseClass}>{caseStudy.coreLoop.outro}</p>
         </CaseStudyBlock>
@@ -108,18 +131,13 @@ function CaseStudy() {
         <CaseStudyBlock>
           <CaseStudyHeading>Results</CaseStudyHeading>
           <p className={proseClass}>{results.intro}</p>
-          <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-start">
-            <LighthouseTable scores={results.lighthouse} />
-            <img
-              src={screenshots.stats.src}
-              alt={screenshots.stats.alt}
-              width={960}
-              height={460}
-              loading="lazy"
-              decoding="async"
-              className="w-full rounded-2xl border border-primary-400/20 shadow-xl shadow-white/10"
-            />
-          </div>
+          <LighthouseTable scores={results.lighthouse} />
+          <ScreenshotButton
+            screenshot={screenshots.stats}
+            onOpen={setOpenScreenshot}
+            width={1200}
+            height={575}
+          />
         </CaseStudyBlock>
 
         <CaseStudyBlock>
@@ -143,6 +161,18 @@ function CaseStudy() {
       </main>
 
       <Footer />
+
+      <AnimatePresence>
+        {openScreenshot && (
+          <Suspense fallback={null} key={openScreenshot.src}>
+            <ImageModal
+              src={openScreenshot.src}
+              alt={openScreenshot.alt}
+              onClose={() => setOpenScreenshot(null)}
+            />
+          </Suspense>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

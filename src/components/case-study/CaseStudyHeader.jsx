@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { itemVariants } from "../../data/Animation";
+import ScreenshotButton from "./ScreenshotButton";
 
 const containerVariants = {
   hidden: {},
@@ -18,7 +19,7 @@ function MetaItem({ label, children }) {
   );
 }
 
-function CaseStudyHeader({ title, summary, meta, screenshot }) {
+function CaseStudyHeader({ title, summary, meta, screenshot, onOpenScreenshot }) {
   return (
     <motion.header
       className="flex flex-col gap-6"
@@ -84,17 +85,16 @@ function CaseStudyHeader({ title, summary, meta, screenshot }) {
         </MetaItem>
       </motion.dl>
 
-      <motion.img
-        src={screenshot.src}
-        alt={screenshot.alt}
-        width={1200}
-        height={574}
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-        className="w-full rounded-2xl border border-primary-400/20 shadow-2xl shadow-white/10"
-        variants={itemVariants}
-      />
+      <motion.div variants={itemVariants}>
+        <ScreenshotButton
+          screenshot={screenshot}
+          onOpen={onOpenScreenshot}
+          width={1200}
+          height={574}
+          loading="eager"
+          fetchPriority="high"
+        />
+      </motion.div>
     </motion.header>
   );
 }

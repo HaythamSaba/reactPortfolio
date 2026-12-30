@@ -9,7 +9,7 @@ import SectionLayout from "../layout/SectionLayout";
 
 // Only needed once a certificate is actually clicked — keep it out of the
 // main bundle.
-const CertificateModal = lazy(() => import("../ui/CertificateModal"));
+const ImageModal = lazy(() => import("../ui/ImageModal"));
 
 function Certificates() {
   const [openIndex, setOpenIndex] = useState(null);
@@ -58,8 +58,9 @@ function Certificates() {
       <AnimatePresence>
         {openIndex !== null && (
           <Suspense fallback={null} key={openIndex}>
-            <CertificateModal
-              certificate={certificates[openIndex]}
+            <ImageModal
+              src={certificates[openIndex].imageUrl}
+              alt={`Full view of ${certificates[openIndex].name}`}
               onClose={() => setOpenIndex(null)}
             />
           </Suspense>

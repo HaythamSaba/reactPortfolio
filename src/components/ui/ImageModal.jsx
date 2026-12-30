@@ -2,7 +2,7 @@ import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-function CertificateModal({ certificate, onClose }) {
+function ImageModal({ src, alt, onClose }) {
   const panelRef = useRef(null);
   const closeButtonRef = useRef(null);
   const triggerRef = useRef(null);
@@ -50,7 +50,7 @@ function CertificateModal({ certificate, onClose }) {
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={`${certificate.name} certificate`}
+        aria-label={alt}
         onKeyDown={handleKeyDown}
         className="bg-background p-6 rounded-2xl relative max-w-5xl mx-4 shadow-lg"
         onClick={(e) => e.stopPropagation()}
@@ -60,8 +60,8 @@ function CertificateModal({ certificate, onClose }) {
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
         <img
-          src={certificate.imageUrl}
-          alt={`Full view of ${certificate.name}`}
+          src={src}
+          alt={alt}
           className="max-h-[90vh] w-auto mx-auto rounded-lg"
         />
         <button
@@ -78,4 +78,4 @@ function CertificateModal({ certificate, onClose }) {
   );
 }
 
-export default CertificateModal;
+export default ImageModal;
