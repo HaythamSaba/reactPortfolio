@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import React from "react";
+
+const MotionLink = motion.create(Link);
 
 const VARIANT_CLASSES = {
   solid: "bg-primary-400 text-textColor",
@@ -33,10 +36,27 @@ const VARIANT_MOTION_PROPS = {
 };
 
 const Button = React.forwardRef(
-  ({ text, href, download, variant = "solid", className, ...props }, ref) => {
+  (
+    { text, href, to, download, variant = "solid", className, ...props },
+    ref,
+  ) => {
     const combinedClasses =
       `px-6 py-3 rounded-full shadow-lg cursor-pointer font-semibold focus-ring text-sm sm:text-base ${VARIANT_CLASSES[variant]} ${className || ""}`.trim();
     const motionProps = VARIANT_MOTION_PROPS[variant];
+
+    if (to) {
+      return (
+        <MotionLink
+          ref={ref}
+          to={to}
+          className={combinedClasses}
+          {...motionProps}
+          {...props}
+        >
+          {text}
+        </MotionLink>
+      );
+    }
 
     if (href) {
       return (

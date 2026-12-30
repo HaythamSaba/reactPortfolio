@@ -2,17 +2,18 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { itemVariants } from "../../data/Animation";
 
-const LABEL = "How I Work";
-const QUOTE = "Good interfaces aren't decorated. They're decided.";
+const DEFAULT_LABEL = "How I Work";
+const DEFAULT_QUOTE = "Good interfaces aren't decorated. They're decided.";
 
-function Interlude() {
+function Interlude({
+  label = DEFAULT_LABEL,
+  quote = DEFAULT_QUOTE,
+  ariaLabel = "Design philosophy",
+}) {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section
-      aria-label="Design philosophy"
-      className="py-section relative"
-    >
+    <section aria-label={ariaLabel} className="py-section relative">
       <motion.div
         className="py-8 flex flex-col items-center gap-4 px-6 text-center w-full bg-primary-400"
         variants={itemVariants}
@@ -21,10 +22,10 @@ function Interlude() {
         viewport={{ once: true, amount: 0.4 }}
       >
         <span className="font-gilroy text-xs font-semibold uppercase tracking-[0.3em] text-textColor">
-          {LABEL}
+          {label}
         </span>
         <blockquote className="font-cormorant text-3xl italic leading-snug text-textColor md:text-5xl">
-          &ldquo;{QUOTE}&rdquo;
+          &ldquo;{quote}&rdquo;
         </blockquote>
       </motion.div>
     </section>
