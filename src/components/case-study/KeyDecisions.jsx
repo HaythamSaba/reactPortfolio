@@ -17,7 +17,7 @@ function KeyDecisions({ decisions, zodNote }) {
           <motion.li
             key={decision.title}
             variants={itemVariants}
-            className="flex items-start gap-4 rounded-2xl border border-primary-400/20 bg-white/5 p-5"
+            className="flex items-start gap-4 rounded-3xl border border-primary-400/20 bg-white/5 p-5 backdrop-blur-sm"
           >
             <span className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary-400 text-sm font-bold text-textColor">
               {index + 1}
