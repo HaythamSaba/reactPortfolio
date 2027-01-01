@@ -8,6 +8,12 @@
   --space-section: clamp(6rem, 5.5rem + 2.25vw, 7.5rem);
   /* Gap between a section's heading and its content/grid below it. */
   --space-section-header: clamp(2rem, 1.6rem + 1.5vw, 3rem);
+  /* Header's own rendered height (NavContent row), matching the h-[88px]
+     wrapper Hero.jsx already uses around <Header />. A page that puts
+     <Header /> directly in its own flow (no tall hero above it) must
+     reserve this height itself, or the page jumps when Header switches
+     from in-flow to position:fixed at the scroll threshold. */
+  --header-h: 88px;
 }
 
 /* Framer Motion's useScroll({ target }) (TextScrollWordReveal) defaults its

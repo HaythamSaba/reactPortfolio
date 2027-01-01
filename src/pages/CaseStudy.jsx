@@ -78,7 +78,13 @@ function CaseStudy() {
       <ScrollUpButton />
 
       <div className="template pt-4">
-        <Header />
+        {/* Fixed height: Header switches from in-flow to position:fixed at
+            the scroll threshold, and this page (unlike Home, where Hero's
+            own h-[88px] wrapper absorbs it) has nothing else above the
+            fold to hold that space open. Without it, the page jumps. */}
+        <div className="h-[var(--header-h)]">
+          <Header />
+        </div>
       </div>
 
       <main id="main-content">
