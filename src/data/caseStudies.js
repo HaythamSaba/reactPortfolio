@@ -12,10 +12,10 @@ export const caseStudies = {
       stack: [
         "React",
         "TypeScript",
+        "Zod",
+        "Zustand",
         "Supabase (PostgreSQL)",
         "React Query",
-        "Zustand",
-        "Zod",
         "Tailwind CSS",
         "Framer Motion",
         "Recharts",
