@@ -37,7 +37,7 @@ function CaseStudyHeader({ title, summary, meta, screenshot, onOpenScreenshot })
       </motion.div>
 
       <motion.h1
-        className="text-4xl md:text-6xl font-extrabold tracking-wide text-slate-100"
+        className="text-4xl md:text-6xl font-extrabold -tracking-wide text-slate-100"
         variants={itemVariants}
       >
         {title}

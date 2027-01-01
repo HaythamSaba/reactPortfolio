@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 function CaseStudyHeading({ children }) {
   return (
     <motion.h2
-      className="text-2xl md:text-4xl font-extrabold tracking-wide text-slate-100"
+      className="text-2xl md:text-4xl font-extrabold -tracking-wide text-slate-100"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-120px" }}
