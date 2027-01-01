@@ -15,7 +15,7 @@ function SectionHeader({
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       <motion.h2
-        className="text-3xl md:text-7xl font-extrabold tracking-wide text-slate-100"
+        className="text-3xl md:text-7xl font-extrabold -tracking-wide text-slate-100"
         initial={{ filter: "blur(20px)" }}
         whileInView={{ filter: "blur(0px)" }}
         viewport={{ once: true, margin: "-160px" }}
