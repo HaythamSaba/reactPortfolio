@@ -54,7 +54,7 @@ function CaseStudyHeader({ title, summary, meta, screenshot, onOpenScreenshot })
       </motion.p>
 
       <motion.dl
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 rounded-2xl border border-primary-400/20 bg-white/5 p-6"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 rounded-3xl border border-primary-400/20 bg-white/5 p-5 backdrop-blur-sm"
         variants={itemVariants}
       >
         <MetaItem label="Role">{meta.role}</MetaItem>

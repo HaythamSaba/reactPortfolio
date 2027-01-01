@@ -14,7 +14,7 @@ function Challenges({ challenges }) {
         <motion.div
           key={challenge.title}
           variants={itemVariants}
-          className="rounded-2xl border border-secondary-400/20 bg-white/5 p-5"
+          className="rounded-3xl border border-secondary-400/20 bg-white/5 p-5 backdrop-blur-sm"
         >
           <h3 className="text-xl font-bold text-slate-100 mb-2">
             {challenge.title}
